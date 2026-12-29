@@ -57,6 +57,7 @@
   #docnav h3{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:10px 6px 4px}
   #docnav a{display:block;padding:3px 6px;border-radius:5px;color:var(--ink);text-decoration:none}
   #docnav a:hover{background:#f3f1ea}
+  #docnav a small{display:block;font-size:12px;line-height:1.35;color:var(--muted)} #docnav a.on small{color:#d8d6cf}
   #docnav a.on{background:#1f2328;color:#fff}
   #docnav .toc a{font-size:12px;color:#44484e}
   #docnav .toc a.l3{padding-left:16px} #docnav .toc a.l4{padding-left:28px;color:var(--muted)} #docnav .toc a.l5{padding-left:40px;color:var(--muted)}
@@ -96,7 +97,8 @@
   .find{border-top:1px solid #e6e3da;padding:12px 0}
   .find b.v{display:inline-block;font-size:13px;margin-right:8px}
   .page h3{font-size:17px;margin:22px 0 6px;line-height:1.35}
-  .rq{border-top:1px solid #e6e3da;padding:4px 0 12px} .rq h3{margin-top:14px} .rq b.v{display:inline-block;font-size:13px;margin-right:8px}
+  .page details.rq{border-top:1px solid #e6e3da;margin:0;padding:0} .rq>summary{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:baseline;padding:12px 4px;list-style:none;color:var(--ink)!important;font-size:15.5px!important} .rq>summary::-webkit-details-marker{display:none} .rq>summary:hover{background:#f3f1ea} .rq .k{color:var(--muted);font-size:13.5px} .rq .o{font-size:13px;white-space:nowrap} .rq[open]{padding-bottom:16px} .page .rq>:not(summary){margin-left:70px} .page details.note{border-top:1px solid #e6e3da;padding-top:12px;margin:0}
+  @media(max-width:760px){.rq>summary{grid-template-columns:1fr auto} .rq .k{grid-column:1/-1} .page .rq>:not(summary){margin-left:0}}
   .page details{margin:6px 0} .page summary{cursor:pointer;font-size:14.5px;font-weight:600;color:var(--todo)}
   .page details ul,.page details p,.page details table{font-size:15px} .page li{margin:4px 0}
   .steps{list-style:none;padding:0;margin:12px 0}
@@ -143,14 +145,20 @@
 <g transform="translate(390 0)"><rect x="250" y="48" width="12" height="66" fill="#1f2328"/><circle cx="110" cy="80" r="9" fill="#1f2328"/><path d="M124,80 H244" stroke="#1f2328" stroke-width="1.5"/><text x="164" y="72">1.5 m</text><text x="10" y="130" font-size="13" fill="#55595f">True</text>
 <rect x="250" y="150" width="12" height="66" fill="none" stroke="#b3362f" stroke-width="2"/><circle cx="70" cy="182" r="9" fill="#b3362f"/><path d="M84,182 H244" stroke="#b3362f" stroke-width="1.5"/><text x="140" y="174">2.0 m</text><text x="10" y="236" font-size="13" fill="#55595f">Drone thinks: wall is 0.5 m farther than it is</text></g>
 </g></svg><figcaption>Illustration, not measured data. What matters is how far the estimate drifts between seeing a wall and using the map. So the project measures error over the time the map remembers.</figcaption></figure>
-<h2 id="research-question">Research Question</h2>
-<p class="lead">When does positioning error make an obstacle map dangerous, and which error measure tells us so?</p>
-<p>This is studied at map level only, in simulated flights (Gazebo), with one mapping program (nvblox). Most of the firm evidence so far comes from artificial error added to the true path. For the error that the positioning software (VIO) produces itself, every question below is still open.</p>
-<p style="font-size:14px;color:#666">These four questions were adopted on 25 December 2026. They replace the earlier three. The change was made after the S2 pilot was read and before any S2b result was read. Earlier results keep the labels they had (confirmatory or exploratory).</p>
+<h2>What is known so far</h2>
+<div class="find"><b class="v" style="color:var(--ok)">Confirmed</b>The memory-based measure separates dangerous maps from safe ones better than the standard measure, in all 12 simulated flights. Its score is 0.242 higher (on a 0 to 1 scale, where 0.5 is a coin flip).</div>
+<div class="find"><b class="v" style="color:var(--run)">Open</b>On the current data, this measure only ties with a simpler choice: always measuring over the last 5 seconds.</div>
+<div class="find"><b class="v" style="color:var(--run)">In progress</b>The results so far use artificial error. The next test uses the error the positioning software produces itself.</div>
+<div class="find"><b class="v" style="color:var(--stop)">Not concluded</b>The project has not shown anything about collisions, and no drone has flown outside a simulator.</div>
 
-<div class="rq"><h3>RQ1. Does the way we score a "dangerous map" stay silent when there is no error, and fire when there is one?</h3>
+<h2 id="research-question">Research questions</h2>
+<p class="lead">When does positioning error make an obstacle map dangerous, and which error measure tells us so?</p>
+<p>Click a question to see the answer so far and the evidence.</p>
+<details class="rq"><summary><span class="k">RQ1</span><span>Can the "dangerous map" score be trusted?</span><span class="o" style="color:var(--run)">Half answered</span></summary>
+<p><b>Full question:</b> Does the way we score a "dangerous map" stay silent when there is no error, and fire when there is one?</p>
+
 <p>This is a check of the measurement method. A map is scored as dangerous when it reports more free space than all 16 maps built from the true path on slightly shifted grids (the O-env-LHS15 envelope).</p>
-<p><b class="v" style="color:var(--run)">Half answered</b>It stays silent on the main mapper. That it fires when it should has not been tested on a scene with a known answer.</p>
+<p><b>Answer so far:</b> It stays silent on the main mapper. That it fires when it should has not been tested on a scene with a known answer.</p>
 <details><summary>Evidence and what is still open</summary><ul>
 <li><b>No false alarms on the main mapper:</b> 0 of 128 near-zero-error maps were flagged, on 8 flights not used to develop the scoring.</li>
 <li><b>A few on new flights:</b> in the S2 pilot 6 of 192 near-zero-error maps were flagged.</li>
@@ -158,20 +166,24 @@
 <li><b>Open, sensitivity:</b> a positive control, a scene where the correct answer is known in advance.</li>
 <li><b>Open, unknown cells:</b> cells the map marks as unknown are left out of the score, so a badly broken map can look safe.</li>
 <li><b>Open, leftover distances:</b> the map sometimes keeps old distance values. This is rare (20 of 13,888 checks), but a fair comparison has not been made.</li></ul></details>
-<details><summary>Is the answer obvious?</summary><p>That positioning error can damage a map is known: Agrawal et al. measured false free space under drift, and Schmid et al. measured collision rates. How to score the damage is not obvious. The old scoring fired even for errors smaller than one map cell, and it took four development stages to find one that passes the false-alarm test.</p></details></div>
+<details><summary>Is the answer obvious?</summary><p>That positioning error can damage a map is known: Agrawal et al. measured false free space under drift, and Schmid et al. measured collision rates. How to score the damage is not obvious. The old scoring fired even for errors smaller than one map cell, and it took four development stages to find one that passes the false-alarm test.</p></details></details>
 
-<div class="rq"><h3>RQ2a. On error from the positioning software itself, does relative error separate dangerous maps better than ATE?</h3>
+<details class="rq"><summary><span class="k">RQ2a</span><span>Does relative error beat ATE on the software's own error?</span><span class="o" style="color:var(--run)">Half answered</span></summary>
+<p><b>Full question:</b> On error from the positioning software itself, does relative error separate dangerous maps better than ATE?</p>
+
 <p>Relative error is the motion error over a recent stretch of the path. ATE is the distance between the estimated and true positions after alignment.</p>
-<p><b class="v" style="color:var(--run)">Half answered</b>Yes with artificial error. Not answered for VIO error.</p>
+<p><b>Answer so far:</b> Yes with artificial error. Not answered for VIO error.</p>
 <details><summary>Evidence and what is still open</summary>
 <ul><li><b>Artificial error, confirmatory:</b> RPE@effd beats aligned ATE by +0.242 AUC [+0.212, +0.273], in 12 of 12 flights. Over all 23 error profiles the gain is +0.128 (descriptive).</li>
 <li><b>Threshold choice (exploratory):</b> the gain stays between +0.21 and +0.28 over 16 threshold settings.</li>
 <li><b>VIO error, thin evidence:</b> the main experiment had only 23 dangerous checks, in 5 flights. The S2 pilot was a NO-GO: its power was 0.19 and the plan required 0.80.</li></ul></details>
-<details><summary>Is the answer obvious?</summary><p>With artificial error, nearly. To first order, map error depends on how far the estimate moved between seeing a surface and using the map, so a relative measure should beat an absolute one. Whether this holds for real VIO error is not known, because that error may come in short events.</p></details></div>
+<details><summary>Is the answer obvious?</summary><p>With artificial error, nearly. To first order, map error depends on how far the estimate moved between seeing a surface and using the map, so a relative measure should beat an absolute one. Whether this holds for real VIO error is not known, because that error may come in short events.</p></details></details>
 
-<div class="rq"><h3>RQ2b. Does knowing the map's memory add anything to the best fixed time window?</h3>
+<details class="rq"><summary><span class="k">RQ2b</span><span>Does knowing the map's memory beat a fixed 5-second window?</span><span class="o" style="color:var(--run)">Partly answered</span></summary>
+<p><b>Full question:</b> Does knowing the map's memory add anything to the best fixed time window?</p>
+
 <p>RPE@effd uses the typical age of the data in the map. It is compared with RPE over a fixed 5 seconds, the best fixed window found so far, and with ODE.</p>
-<p><b class="v" style="color:var(--run)">Partly answered</b>With artificial error and the main map setting it does not: the two are equal. For other memory lengths there are only hints.</p>
+<p><b>Answer so far:</b> With artificial error and the main map setting it does not: the two are equal. For other memory lengths there are only hints.</p>
 <details><summary>Evidence and what is still open</summary>
 <table class="gl"><tr><td>Compared with</td><td>Difference in AUC [95 % interval]</td><td>Reading</td></tr>
 <tr><td>Fixed 5 s window</td><td>+0.010 [−0.008, +0.028]</td><td>Equal, not better.</td></tr>
@@ -180,36 +192,37 @@
 <ul><li><b>Hint (exploratory):</b> within a flight, the advantage over the 5-second window is larger when the ages of the map data are more spread out (+0.139 between the most and least spread groups). This is not separated from flight time.</li>
 <li><b>Untested:</b> the experiment built to vary the memory (H3) failed its false-alarm test and was stopped, so it neither supports nor refutes the idea.</li>
 <li><b>Obstacle:</b> changing the forgetting rate hardly changes the memory. The age of the oldest data (95th percentile) moves only from 5.35 to 7.20 seconds.</li></ul></details>
-<details><summary>Is the answer obvious?</summary><p>No. The tie with the 5-second window was not what the project first predicted.</p></details></div>
+<details><summary>Is the answer obvious?</summary><p>No. The tie with the 5-second window was not what the project first predicted.</p></details></details>
 
-<div class="rq"><h3>RQ3. For which types of error does the measure work, and for which does it fail?</h3>
-<p><b class="v" style="color:var(--run)">Exploratory evidence only</b>It wins on smooth drift and loses on sudden jumps and steps.</p>
+<details class="rq"><summary><span class="k">RQ3</span><span>Which kinds of error does the measure miss?</span><span class="o" style="color:var(--run)">Exploratory evidence only</span></summary>
+<p><b>Full question:</b> For which types of error does the measure work, and for which does it fail?</p>
+
+<p><b>Answer so far:</b> It wins on smooth drift and loses on sudden jumps and steps.</p>
 <details><summary>Evidence and what is still open</summary><ul>
 <li><b>Against the 5 s window:</b> it loses on jumps (−0.234) and steps (−0.135).</li>
 <li><b>How it fails:</b> in 59 of 94 dangerous checks caused by jumps, RPE@effd was almost zero. The jump was older than the typical data age, but the damage was still in the map.</li>
 <li><b>Open:</b> all of this was found by looking at existing data, so it needs a planned test.</li></ul></details>
-<details><summary>Is the answer obvious?</summary><p>No, and it is the most useful of the questions in practice, because it says when the measure should not be trusted.</p></details></div>
+<details><summary>Is the answer obvious?</summary><p>No, and it is the most useful of the questions in practice, because it says when the measure should not be trusted.</p></details></details>
 
-<div class="rq"><h3>RQ4. Is the damage concentrated in a few events, such as turning around, rather than spread along the flight?</h3>
-<p><b class="v" style="color:var(--stop)">Not answered</b>The S2 pilot suggested the question. S2b collects new data for it.</p>
+<details class="rq"><summary><span class="k">RQ4</span><span>Does the damage happen in a few events, such as turns?</span><span class="o" style="color:var(--stop)">Not answered</span></summary>
+<p><b>Full question:</b> Is the damage concentrated in a few events, such as turning around, rather than spread along the flight?</p>
+
+<p><b>Answer so far:</b> The S2 pilot suggested the question. S2b collects new data for it.</p>
 <details><summary>Evidence and what is still open</summary><ul>
 <li><b>Hint (S2 pilot):</b> 43 dangerous checks came in 12 bursts over 6 flights, almost all while OpenVINS was starting up in hover or while cuVSLAM was turning around. Outside those two moments, 6 of 3,248 checks were dangerous.</li>
 <li><b>Why it matters:</b> if this holds, any measure that averages over a time window, including RPE@effd, may be looking at the wrong thing.</li>
 <li><b>Limit:</b> S2b adds turns on purpose, so turns are compared with the false-alarm rate of the same turns, not counted raw.</li></ul></details>
-<details><summary>Is the answer obvious?</summary><p>No. It came from the S2 data, so S2 cannot also be used to confirm it.</p></details></div>
+<details><summary>Is the answer obvious?</summary><p>No. It came from the S2 data, so S2 cannot also be used to confirm it.</p></details></details>
+<details class="note"><summary>Scope and history of these questions</summary>
+<p>This is studied at map level only, in simulated flights (Gazebo), with one mapping program (nvblox). Most of the firm evidence so far comes from artificial error added to the true path. For the error that the positioning software (VIO) produces itself, every question below is still open.</p>
+<p>These four questions were adopted on 25 December 2026. They replace the earlier three. The change was made after the S2 pilot was read and before any S2b result was read. Earlier results keep the labels they had (confirmatory or exploratory).</p></details>
 
-<h3>Current work</h3>
-<ul><li><b>Now:</b> the S2b pilot, with a new route, started on 25 December. It decides whether RQ2a can be tested on VIO error, and gives first data for RQ4. Its results stay unread until all six flights are done.</li>
-<li><b>Rules changed on 25 December:</b> the pass criteria of S2b were amended after S2 was read and before any S2b result was read. The result will be reported under both the amended and the original criteria. See "S2b: sai khác kế hoạch" in Original doc.</li></ul>
-
-<h2>What is known so far</h2>
-<div class="find"><b class="v" style="color:var(--ok)">Confirmed</b>The memory-based measure separates dangerous maps from safe ones better than the standard measure, in all 12 simulated flights. Its score is 0.242 higher (on a 0 to 1 scale, where 0.5 is a coin flip).</div>
-<div class="find"><b class="v" style="color:var(--run)">Open</b>On the current data, this measure only ties with a simpler choice: always measuring over the last 5 seconds.</div>
-<div class="find"><b class="v" style="color:var(--run)">In progress</b>The results so far use artificial error. The next test uses the error the positioning software produces itself.</div>
-<div class="find"><b class="v" style="color:var(--stop)">Not concluded</b>The project has not shown anything about collisions, and no drone has flown outside a simulator.</div>
 <h2>The story in 8 steps</h2>
 <p>Click a step to open that point on the research map.</p>
 <ol class="steps"><li><button data-node="Thăm dò E1"><span class="d">14–16 Oct</span><span>The map remembers old positioning errors<small>The first big experiment failed all four predictions. It showed the error comes from old data stored in the map.</small></span><span class="o" style="color:var(--ok)">Correct</span></button></li><li><button data-node="Thước đo nào nắm"><span class="d">17–29 Oct</span><span>A new measure based on map memory<small>The new measure separates dangerous maps from safe ones better than standard positioning error.</small></span><span class="o" style="color:var(--ok)">Passed</span></button></li><li><button data-node="Rà soát độc lập"><span class="d">4–6 Nov</span><span>Self-review and a narrower claim<small>Rival methods and statistics were weak. Both were fixed.</small></span><span class="o" style="color:var(--stop)">Fixed</span></button></li><li><button data-node="O-env-LHS15"><span class="d">9–16 Nov</span><span>A new way to score a dangerous map<small>The old scoring gave false alarms. The new scoring passed the false-alarm test.</small></span><span class="o" style="color:var(--ok)">Passed</span></button></li><li><button data-node="Hướng C"><span class="d">27–30 Nov</span><span>The main confirmatory experiment<small>The new measure beat the standard one in all 12 flights.</small></span><span class="o" style="color:var(--ok)">Passed</span></button></li><li><button data-node="H3: mapper"><span class="d">9–11 Dec</span><span>Testing a map that forgets quickly<small>This map type failed the false-alarm test, so there is no answer yet.</small></span><span class="o" style="color:var(--bad)">Failed</span></button></li><li><button data-node="S2: pilot"><span class="d">17–25 Dec</span><span>Flying with the positioning software's own error<small>The pipeline ran end to end, but the statistics were too weak. On this route the error rarely makes the map dangerous.</small></span><span class="o" style="color:var(--bad)">Failed</span></button></li><li><button data-node="Thiết kế lại"><span class="d">From 25 Dec</span><span>Changing the route and flying again<small>More in-place turns and longer flights. This is the current work.</small></span><span class="o" style="color:var(--run)">In progress</span></button></li></ol>
+<h2>Current work</h2>
+<ul><li><b>Now:</b> the S2b pilot, with a new route, started on 25 December. It decides whether RQ2a can be tested on VIO error, and gives first data for RQ4. Its results stay unread until all six flights are done.</li>
+<li><b>Rules changed on 25 December:</b> the pass criteria of S2b were amended after S2 was read and before any S2b result was read. The result will be reported under both the amended and the original criteria. See "S2b: sai khác kế hoạch" in Original doc.</li></ul>
 <h2>Where to go next?</h2>
 <p><b>Research map</b> shows every direction tried, including the failed ones. <b>Original doc</b> is the full research log, with many technical terms and internal names. Hover over a dotted word in the details to see its meaning.</p>
 <p><button class="go main" data-view="map">Open the research map</button></p>
@@ -219,7 +232,7 @@
   <aside id="info"><p>Bấm một ô để xem giải thích.</p></aside>
 </main>
 <section id="docview">
-  <nav id="docnav"><h3>Các phần</h3><div id="tablist"></div><h3>Mục lục</h3><div class="toc" id="toc"></div></nav>
+  <nav id="docnav"><div id="tablist"></div><h3>Mục lục của phần đang mở</h3><div class="toc" id="toc"></div></nav>
   <div id="doccontent"><div id="docbody"></div></div>
 </section>
 <template id="tab0" data-name="Tóm tắt và tham chiếu" data-kind="html"><h1 id="tóm-tắt-và-tài-liệu-tham-chiếu">Tóm tắt và tài liệu tham chiếu</h1>
@@ -1680,7 +1693,7 @@ function draw(){svg.innerHTML='';const h=layout()+30;let maxx=0;
    {const p=pl(n),key=p?p[1]:n.k;if(key){const t=el('text',{x:10,y:H-8,class:'key'},g);t.textContent=key;}}
    if(tag){const t=el('text',{x:W-8,y:13,'text-anchor':'end',class:'tag',fill:cssv(b)},g);t.textContent=tag;}
    if(n.c){const t=el('text',{x:W-8,y:H-6,'text-anchor':'end',class:'tog'},g);t.textContent=n.open?'−':'+'+n.c.length;}
-   if(n.here){const t=el('text',{x:0,y:-4,class:'here'},g);t.textContent='▶ Here';}
+   if(n.here){const t=el('text',{x:W-8,y:H-6,'text-anchor':'end',class:'here'},g);t.textContent='◀ Here';}
    g.addEventListener('click',()=>{if(sel===n&&n.c){n.open=!n.open;}sel=n;show(n);draw();});});
  svg.appendChild(XLAB);svg.setAttribute('width',maxx+40);svg.setAttribute('height',h);}
 // Cross-links (added 2026-12-16): an earlier branch used as a premise by a later one. Matched by the first line of the node name.
@@ -1743,9 +1756,13 @@ function openTab(i){curTab=i;const body=document.getElementById('docbody');body.
     const lvl=+hh.tagName[1];const a=document.createElement('a');a.href='#';a.className='l'+Math.max(2,lvl);a.textContent=hh.textContent;
     a.onclick=e=>{e.preventDefault();const c=document.getElementById('doccontent');c.scrollTop=hh.getBoundingClientRect().top-c.getBoundingClientRect().top+c.scrollTop-12;};toc.appendChild(a);});
   body.querySelectorAll('a[data-gotab]').forEach(a=>{a.onclick=e=>{e.preventDefault();const j=TABS.findIndex(x=>x.name===a.dataset.gotab);if(j>=0)openTab(j);};});
-  document.querySelectorAll('#tablist a').forEach((a,j)=>a.classList.toggle('on',j===i));
+  document.querySelectorAll('#tablist a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
   document.getElementById('doccontent').scrollTop=0;}
-(function(){const tl=document.getElementById('tablist');TABS.forEach((t,i)=>{const a=document.createElement('a');a.href='#';a.textContent=t.name;a.onclick=e=>{e.preventDefault();openTab(i);};tl.appendChild(a);});})();
+(function(){const tl=document.getElementById('tablist');const G=[['Tổng quan',['Tóm tắt và tham chiếu','Main']],['Nhật ký theo thời gian',/^State /],['Đang làm và kế hoạch',['S2b: phụ lục RQ B','S2b: sai khác kế hoạch','Kế hoạch nhiều VIO','Future work']],['Tra cứu',['Code rename','References']],['Khác',null]],LABEL={'Main':'Main: tổng hợp và hiện trạng','Code rename':'Code rename: bảng mã nội bộ','Future work':'Future work: việc cần làm'},seen=new Set();
+  const add=i=>{const t=TABS[i],a=document.createElement('a');seen.add(i);a.href='#';a.dataset.i=i;a.textContent=LABEL[t.name]||t.name;
+    if(/^State /.test(t.name)){const h=t.el.content.querySelector('h1,h2'),m=h&&h.textContent.match(/\((.*?)\):\s*(.*)$/);if(m){a.textContent=t.name+' ('+m[1]+')';const q=document.createElement('small');q.textContent=m[2];a.appendChild(q);}}
+    a.onclick=e=>{e.preventDefault();openTab(i);};return a;};
+  G.forEach(([g,sel])=>{const ids=Array.isArray(sel)?sel.map(x=>TABS.findIndex(t=>t.name===x)).filter(i=>i>=0):TABS.map((t,i)=>i).filter(i=>!seen.has(i)&&(!sel||sel.test(TABS[i].name)));if(!ids.length)return;const h=document.createElement('h3');h.textContent=g;tl.appendChild(h);ids.forEach(i=>tl.appendChild(add(i)));});})();
 function goDoc(tab,q){const i=TABS.findIndex(x=>x.name===tab);if(i<0)return;setView('doc');openTab(i);
   const body=document.getElementById('docbody');let target=[...body.querySelectorAll('h1,h2,h3,h4,h5')].find(x=>x.textContent.includes(q));
   if(!target){const w=document.createTreeWalker(body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.nodeValue.includes(q)){target=n.parentElement.closest('p,li,tr,td,h1,h2,h3,h4,h5')||n.parentElement;break;}}}
