@@ -6,15 +6,21 @@ A drone without GPS estimates its position from a camera and motion sensors (vis
 
 - A statistical test, planned in advance, of which trajectory error measures separate dangerous obstacle maps from safe ones.
 - RPE@effd, a relative pose error measured over the time the map effectively remembers.
-- A way to score dangerous maps, checked for false alarms: 0 of 128 near-zero-error maps were flagged on 8 flights not used to develop it, and 6 of 192 in a later pilot.
+- A way to score dangerous maps, checked for false alarms on two separate sets of near-zero-error replays: 0 of 128 were flagged on 8 flights not used to develop it, and 6 of 192 (4 of 6 flights) in a later pilot. Whether it fires on a map known to be dangerous has not been tested yet.
+
+Scoring by relative instead of absolute error is not new: see [Burgard et al. (2009)](https://doi.org/10.1109/IROS.2009.5354691) and [Kümmerle et al. (2009)](https://doi.org/10.1007/s10514-009-9155-6).
+
+**What counts as dangerous:** a map check is dangerous when more than 1 % of the counted cells show over 0.30 m more free distance than the reference. Counted cells are close to an obstacle, near the path ahead, and seen by the map being scored; unseen cells are left out. The reference is the largest free distance over 16 maps built from the true path.
 
 ## Status on 29 December 2026
 
 | Question | Result so far |
 |---|---|
-| Does RPE@effd beat aligned absolute trajectory error (ATE)? | Yes with artificial error: +0.242 AUC [+0.212, +0.273], in 12 of 12 simulated flights (confirmatory) |
-| Does it beat RPE over a fixed 5 s window? | No, they are equal: +0.010 [−0.008, +0.028] |
+| Does RPE@effd beat aligned absolute trajectory error (ATE)? | Yes with artificial error: ΔAUC +0.242, 95 % interval [+0.212, +0.273], positive in 12 of 12 simulated flights (confirmatory) |
+| Does it beat RPE over a fixed 5 s window? | No detectable advantage: ΔAUC +0.010, 95 % interval [−0.008, +0.028], inside the ±0.03 margin fixed in the plan |
 | Does the result hold for error made by VIO software? | Not known. The first pilot (S2) had too little data. A second pilot (S2b) is running and its results have not been read |
+
+AUC scores one measure from 0 to 1 for separating dangerous maps from safe ones (0.5 is a coin flip). ΔAUC is the difference between two measures.
 
 ## How to read it
 
