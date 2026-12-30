@@ -1715,8 +1715,8 @@ print(auc(rpe, hazard), auc(ate, hazard), paired_delta_auc(rpe, ate, hazard))
 <li>Hàng không có ô hữu hạn nào bị bỏ, như S2b. Tỷ lệ ô chưa biết báo cáo cùng để một bản đồ trống không bị đọc thành an toàn.</li>
 <li>Báo động giả: tỷ lệ nguy hiểm của 32 bản đồ null S2b mỗi chuyến trong cùng khoảng, lấy từ <code>eval_rows.csv</code>.</li>
 <li>Luật VIO hỏng áp cho cả 84 lần chạy lại và báo cáo riêng.</li>
-<li>Script: <code>bo_trial_analyze_20261230.py</code> (sha256 ecf6429a…), đã thử trên dữ liệu S2b, từ chối chạy khi chưa đủ 21 bản đồ.</li>
-<li>Bản đồ sập được chạy lại một lần. Nếu sập lần nữa và VIO đã hỏng theo luật (tốc độ 1 giây trên 3 m/s, hoặc nhảy trên 1 m giữa hai khung hợp lệ liên tiếp; cài đặt y như S2b, không xét khoảng hở giữa hai khung) thì ghi là VIO hỏng. Nếu không thì là lỗi kỹ thuật và tiêu chí 1 không đạt.</li></ul>
+<li>Script phân tích được thử trên dữ liệu S2b và từ chối chạy khi còn bản đồ chưa dựng xong hoặc chưa được chạy lại. Tên và sha256 của mọi script (chạy lại VIO, kiểm tra tiêu chí 2, dựng bản đồ, phân tích) được ghi vào nhật ký cùng lúc chốt kế hoạch.</li>
+<li>Bản đồ sập được chạy lại một lần. Nếu sập lần nữa và VIO đã hỏng theo luật (tốc độ 1 giây trên 3 m/s, hoặc nhảy trên 1 m giữa hai khung hợp lệ liên tiếp; cài đặt y như S2b, không xét khoảng hở giữa hai khung) thì ghi là VIO hỏng và không tính vào tiêu chí 1. Nếu không thì là lỗi kỹ thuật và tiêu chí 1 không đạt. Trong cả hai trường hợp, chuyến đó không được tính là đạt ở tiêu chí 3, và các phần còn lại vẫn được phân tích và báo cáo.</li></ul>
 <h2>Giới hạn</h2>
 <ul><li>Lỗi do ta gây ra trong mô phỏng, nên không cho biết ngoài thực tế VIO mất hình thường xuyên đến đâu.</li>
 <li>Ba chuyến, một môi trường, một VIO: không đủ để kết luận thước đo nào tốt hơn.</li>
