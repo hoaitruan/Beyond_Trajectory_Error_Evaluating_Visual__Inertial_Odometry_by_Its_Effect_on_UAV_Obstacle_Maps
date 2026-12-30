@@ -133,7 +133,7 @@
 <body class="start">
 <header>
   <h1>Beyond Trajectory Error: Evaluating Visual–Inertial Odometry by Its Effect on UAV Obstacle Maps</h1>
-  <div class="sub">Updated 30 December 2026. Covers August to December 2026.</div>
+  <div class="sub">Updated 31 December 2026. Covers August to December 2026.</div>
   <div class="tools" style="flex-wrap:wrap"><span class="views"><button id="vstart" class="on">Start here</button><button id="vmap">Research map</button><button id="vdoc">Research archive</button></span><span class="maptools" style="display:inline-flex;gap:8px;flex-wrap:wrap"><button id="collapse" class="on">Main path only</button><button id="expand">Expand all</button><input id="mq" type="search" placeholder="Search the map" aria-label="Search the map"><select id="mf" aria-label="Filter by status"><option value="">Any status</option></select></span></div>
   <div class="legend"><span><i class="sw" style="background:var(--okbg);border-color:var(--ok)"></i>Supported or passed</span><span><i class="sw" style="background:var(--badbg);border-color:var(--bad)"></i>Rejected: tested and found wrong</span><span><i class="sw" style="background:var(--gatebg);border-color:var(--gate)"></i>Check failed: the idea was not tested</span><span><i class="sw" style="background:var(--weakbg);border-color:var(--weak)"></i>Inconclusive: too little data</span><span><i class="sw" style="background:var(--stopbg);border-color:var(--stop)"></i>Set aside</span><span><i class="sw" style="background:var(--runbg);border-color:var(--run)"></i>Open or in progress</span><span><i class="sw" style="background:var(--todobg);border-color:var(--todo)"></i>Not done yet</span><span>Read from left to right. Thick borders lead to the current work. Click a box for its explanation. Each dashed line has the same number as its note; point at either one to highlight both.</span><span><i class="lk" style="color:#1d7f8c"></i>Result used as the basis for a later step</span><span><i class="lk" style="color:#7a5aa6;border-top-style:dotted"></i>Tools used by a later step</span><span><i class="lk" style="color:#b3362f"></i>Claim withdrawn because of a later step</span></div>
 </header>
@@ -1628,7 +1628,7 @@ print(auc(rpe, hazard), auc(ate, hazard), paired_delta_auc(rpe, ate, hazard))
 </ul>
 </template>
 <template id="tab21" data-name="Báo cáo S2b" data-kind="file" data-note="Viết trực tiếp trong trang này ngày 30/12/2026. Số liệu chép từ s2b_analysis.json, counts_by_failure_20261230.csv và nhật ký các phép thử."><h1>Báo cáo pilot S2b: NO-GO</h1>
-<p>Viết ngày 30/12/2026. Nhãn: EXPLORATORY (thăm dò). Kết quả được đọc một lần, sau khi luật xử lý hai bản đồ thiếu đã chốt. Nguồn: <code>analysis_s2b_20261230/s2b_analysis.json</code> (sha256 4bfa6344…), <code>eval_rows.csv</code> (63afff96…), script <code>s2b_analyze_20261230b.py</code> (dc0b95c1…).</p>
+<p>Viết ngày 30/12/2026. Nhãn: EXPLORATORY (thăm dò). Kết quả được đọc một lần, sau khi luật xử lý hai bản đồ thiếu đã chốt. Nguồn: <code>analysis_s2b_20261230/s2b_analysis.json</code> (sha256 4bfa6344…), <code>eval_rows.csv</code> (63afff96…), script <code>s2b_analyze_20261230b.py</code> (dc0b95c1…). Số liệu được đối chiếu với file nguồn và sửa ngày 31/12/2026.</p>
 <h2>Kết luận</h2>
 <p>S2b không đạt, theo cả luật đã sửa ngày 25/12 lẫn luật gốc. NO-GO nghĩa là không bay thí nghiệm chính với thiết kế này. Nó không cho thấy sai số tương đối (RPE) kém hơn ATE trên lỗi VIO.</p>
 <table><thead><tr><th>Tiêu chí (luật đã sửa)</th><th>Cần</th><th>Kết quả</th><th>Đạt?</th></tr></thead><tbody>
@@ -1636,7 +1636,7 @@ print(auc(rpe, hazard), auc(ate, hazard), paired_delta_auc(rpe, ate, hazard))
 <tr><td>2. Power ở 40 chuyến, chênh lệch AUC 0,10, nhóm quay + phần còn lại</td><td>≥ 0,80</td><td>0,401</td><td>Không</td></tr>
 <tr><td>3. Báo động giả so với hazard, cận trên 95 %</td><td>≤ 10 %</td><td>1,9 % (riêng lúc quay 2,3 %)</td><td>Đạt</td></tr></tbody></table>
 <ul>
-<li>Theo luật gốc: power 0,457; báo động giả 4/192 ở nhóm khởi động + phần còn lại, cận trên 4,7 % (cần ≤ 3 %). Cả hai không đạt.</li>
+<li>Theo luật gốc: power của tiêu chí chính 0,135 (cần ≥ 0,80), của nhánh nhiễu IMU với OpenVINS 0,457; báo động giả 4/192 ở nhóm khởi động + phần còn lại, cận trên 4,7 % (cần ≤ 3 %). Không mục nào đạt.</li>
 <li>Tiêu chí 3 không vững: nếu chỉ tính dữ liệu trước lúc VIO hỏng, cận trên là 15,8 %.</li>
 <li>Dù có đủ hai bản đồ thiếu, power chỉ nằm trong khoảng 0,373 đến 0,505. NO-GO không đổi.</li></ul>
 <h2>Vì sao thiếu hai bản đồ</h2>
@@ -1646,7 +1646,7 @@ print(auc(rpe, hazard), auc(ate, hazard), paired_delta_auc(rpe, ate, hazard))
 <ul>
 <li>15/18 lần chạy trên zigzag bị hỏng, phần lớn lần đầu tiên ở cú xoay 360°. Không lần nào trên pillar forest hỏng.</li>
 <li>190/235 lượt nguy hiểm của nhánh không thêm nhiễu IMU xảy ra sau khi VIO đã hỏng.</li>
-<li>Bản đồ sau khi hỏng không trống: tỷ lệ ô chưa biết có trung vị 0,8 %. Nó trông đầy đủ nhưng sai.</li></ul>
+<li>Bản đồ sau khi hỏng không trống: tỷ lệ ô chưa biết có trung vị 0,8 % (gộp cả hai nhánh; riêng nhánh không thêm nhiễu là 0,62 %). Nó trông đầy đủ nhưng sai. Riêng ở các lượt nguy hiểm của nhánh không thêm nhiễu, trung vị là 18 %.</li></ul>
 <h3>Nguyên nhân</h3>
 <p>Khi xoay ở zigzag, camera nhìn sát một bức tường tối (0,6 đến 0,9 m) và ảnh gần như đen trong khoảng 1,7 giây. Khi mất ảnh, cuVSLAM dùng IMU trong khoảng 1,02 giây, sau đó báo mất dấu và giữ nguyên tư thế cho tới khi có ảnh lại. Drone vẫn quay nên phần góc còn lại bị mất.</p>
 <table><thead><tr><th>Phép thử (30/12)</th><th>Kết quả</th></tr></thead><tbody>
@@ -1654,7 +1654,14 @@ print(auc(rpe, hazard), auc(ate, hazard), paired_delta_auc(rpe, ate, hazard))
 <tr><td>Che ảnh 1,7 giây lúc xoay ở pillar forest r1</td><td>Sai hướng khoảng 22° và không hồi phục, nhưng không có cú nhảy vị trí với nhiễu BMI088.</td></tr>
 <tr><td>Như trên, tắt IMU</td><td>Sai hướng 52°. IMU có tác dụng.</td></tr>
 <tr><td>Như trên, đặt con quay = 0 hoặc đảo dấu</td><td>Sai nặng ngay cả khi có ảnh. Quy ước dấu của ta là đúng.</td></tr></tbody></table>
-<p>Kiểm tra IMU này chỉ áp dụng cho cuVSLAM chạy lại từ bag (S0, S2, S2b). Node cuVSLAM chạy live ở Gate B dùng cùng thư viện nhưng chưa được kiểm tra riêng. Vì sao node live hiếm khi nhảy vẫn chưa rõ.</p>
+<p>Kiểm tra IMU này chỉ áp dụng cho cuVSLAM chạy lại từ bag (S0, S2, S2b). Node cuVSLAM chạy live ở Gate B dùng cùng thư viện nhưng chưa được kiểm tra riêng. </p>
+<h3>cuVSLAM chạy live cũng mất hướng</h3>
+<p>Ở cùng cú xoay đầu tiên, cuVSLAM chạy live trong chuyến bay hầu như không có cú nhảy trên 1 m, nhưng mất khoảng 40° hướng:</p>
+<table><thead><tr><th>Chuyến zigzag</th><th>Thay đổi sai số hướng</th><th>Bước nhảy trên 1 m</th><th>Sai vị trí lớn nhất</th></tr></thead><tbody>
+<tr><td>r1</td><td>−39,4°</td><td>0</td><td>31,4 m</td></tr>
+<tr><td>r2</td><td>−44,1°</td><td>1</td><td>12,3 m</td></tr>
+<tr><td>r3</td><td>−40,5°</td><td>0</td><td>14,0 m</td></tr></tbody></table>
+<p>Khi chạy lại r1 từ bag, mức mất chỉ khoảng 12 đến 13°, và 2/3 lần chạy không bị tính là hỏng. Vậy con số 15/18 chỉ đếm các cú nhảy, chưa đếm trường hợp mất hướng. Vì sao node live mất nhiều hướng hơn vẫn chưa rõ và cần kiểm tra riêng.</p>
 <h2>Số lượt nguy hiểm khi cuVSLAM chưa hỏng</h2>
 <table><thead><tr><th>Nhánh</th><th>Lượt đánh giá</th><th>Nguy hiểm</th></tr></thead><tbody>
 <tr><td>Không thêm nhiễu IMU</td><td>2.589</td><td>42 (1,6 %)</td></tr>
@@ -1664,12 +1671,17 @@ print(auc(rpe, hazard), auc(ate, hazard), paired_delta_auc(rpe, ate, hazard))
 <ul>
 <li>cuVSLAM: tỷ lệ nguy hiểm lúc quay cao hơn phần còn lại 0,103 [0,080; 0,133], đã trừ báo động giả.</li>
 <li>Chỉ tính trước lúc hỏng: 0,055 [−0,005; 0,092] khi không thêm nhiễu, 0,209 [0,096; 0,304] khi có nhiễu.</li>
-<li>OpenVINS: gần như không có hazard, không đánh giá được.</li></ul>
+<li>OpenVINS: gần như không có hazard. Chênh lệch là −0,004 [−0,007; −0,001], và không có sự kiện quay nào nguy hiểm để so các thước đo.</li></ul>
 <p>Đây là gợi ý cùng chiều với RQ4, chưa phải xác nhận.</p>
+<h3>Thước đo nào nhận ra cú quay nguy hiểm</h3>
+<p>cuVSLAM, 180 lượt quay (88 nguy hiểm), 6 chuyến. AUC 0,5 là đoán mò, 1 là phân biệt hoàn hảo. Không có khoảng tin cậy, và các lượt của cùng chuyến không độc lập.</p>
+<table><thead><tr><th>Thước đo</th><th>AUC</th></tr></thead><tbody>
+<tr><td>RPE@effd</td><td>0,924</td></tr><tr><td>RPE xoay, 5 s</td><td>0,906</td></tr><tr><td>RPE tịnh tiến, 5 s</td><td>0,888</td></tr><tr><td>APE-SE3</td><td>0,841</td></tr><tr><td>APE-posyaw</td><td>0,833</td></tr></tbody></table>
+<p>Độ lệch vị trí của chính các điểm trong bản đồ (disp_effd) đạt 0,979, nhưng nó gần với cơ chế gây hazard nên chỉ dùng làm mốc trên.</p>
 <h2>Đánh giá lại tiêu chí</h2>
 <ul>
 <li>Tiêu chí 1 gộp hai việc khác nhau: lỗi kỹ thuật và VIO hỏng. Lần sau tách ra: lỗi kỹ thuật phải bằng 0, còn VIO hỏng được báo cáo như một kết quả.</li>
-<li>Luật nhận biết VIO hỏng, đề xuất cho thí nghiệm sau: tốc độ ước lượng trong 1 giây trên 3 m/s, hoặc nhảy trên 1 m giữa hai khung liên tiếp cách nhau không quá 0,1 giây. Dừng bản đồ tại đó và báo cáo riêng phần hỏng.</li>
+<li>Luật nhận biết VIO hỏng, đề xuất cho thí nghiệm sau: tốc độ ước lượng trong 1 giây trên 3 m/s, hoặc nhảy trên 1 m giữa hai khung liên tiếp cách nhau không quá 0,1 giây. Dừng bản đồ tại đó và báo cáo riêng phần hỏng. Luật này bỏ sót trường hợp mất hướng mà không nhảy, nên cần thêm điều kiện về hướng hoặc trạng thái mất dấu trước khi dùng.</li>
 <li>Công thức power dùng tương quan của nhãn hazard và có thể quá bi quan. Tính theo cặp trong từng chuyến cho khoảng 36 chuyến, nhưng khoảng tin cậy rất rộng (15 đến 203) vì chỉ có 6 chuyến.</li></ul>
 <h2>Bước tiếp theo</h2>
 <p>Người dùng chọn ngày 30/12: thử che ảnh có kiểm soát. Xem phần <a href="#" data-gotab="Kế hoạch thử che ảnh">Kế hoạch thử che ảnh</a>.</p></template>
@@ -1722,7 +1734,7 @@ print(auc(rpe, hazard), auc(ate, hazard), paired_delta_auc(rpe, ate, hazard))
 <li>Ba chuyến, một môi trường, một VIO: không đủ để kết luận thước đo nào tốt hơn.</li>
 <li>Mức che chọn sau khi đã biết ngưỡng khoảng 1 giây của cuVSLAM.</li></ul></template>
 
-<footer>Numbers are copied from the project log and report and were not rechecked against the raw result files. Plain-language text: 25 December 2026, revised 30 December 2026.</footer>
+<footer>Numbers are copied from the project log and report and were not rechecked against the raw result files. Plain-language text: 25 December 2026, revised 31 December 2026.</footer>
 
 <script>
 const S={ok:["--ok","--okbg","SUPPORTED / PASSED","ĐÚNG / ĐẠT"],bad:["--bad","--badbg","REJECTED","SAI / KHÔNG ĐẠT"],gate:["--gate","--gatebg","CHECK FAILED"],weak:["--weak","--weakbg","INCONCLUSIVE"],stop:["--stop","--stopbg","SET ASIDE","ĐÃ DỪNG"],run:["--run","--runbg","OPEN / IN PROGRESS","ĐANG LÀM / CÒN MỞ"],todo:["--todo","--todobg","NOT DONE YET","CHƯA LÀM"],root:["--root","#ffffff",""],info:["--stop","#ffffff","","GHI CHÚ"]};
