@@ -24,7 +24,8 @@
   svg{display:block}
   .link{fill:none;stroke:var(--line);stroke-width:1.5}
   .link.path{stroke:#1f2328;stroke-width:2.5}
-  .xlink{fill:none;stroke-width:1.8;opacity:.9}
+  .xlink{fill:none;stroke-width:1.6;opacity:.75} .xlink.on{stroke-width:2.6;opacity:1}
+  .lk{display:inline-block;width:26px;height:0;border-top:2px dashed;vertical-align:middle;margin-right:6px}
   .xlab{font-size:10.5px;font-weight:600;paint-order:stroke;stroke:#fbfaf7;stroke-width:3px;pointer-events:none}
   .node rect{rx:8;ry:8;stroke-width:1.6;cursor:pointer}
   .node text{font-size:12.5px;pointer-events:none}
@@ -133,7 +134,7 @@
   <h1>Beyond Trajectory Error: Evaluating Visual–Inertial Odometry by Its Effect on UAV Obstacle Maps</h1>
   <div class="sub">Updated 29 December 2026. Covers August to December 2026.</div>
   <div class="tools" style="flex-wrap:wrap"><span class="views"><button id="vstart" class="on">Start here</button><button id="vmap">Research map</button><button id="vdoc">Research archive</button></span><span class="maptools" style="display:inline-flex;gap:8px;flex-wrap:wrap"><button id="collapse" class="on">Main path only</button><button id="expand">Expand all</button><input id="mq" type="search" placeholder="Search the map" aria-label="Search the map"><select id="mf" aria-label="Filter by status"><option value="">Any status</option></select></span></div>
-  <div class="legend"><span><i class="sw" style="background:var(--okbg);border-color:var(--ok)"></i>Supported or passed</span><span><i class="sw" style="background:var(--badbg);border-color:var(--bad)"></i>Rejected: tested and found wrong</span><span><i class="sw" style="background:var(--gatebg);border-color:var(--gate)"></i>Check failed: the idea was not tested</span><span><i class="sw" style="background:var(--weakbg);border-color:var(--weak)"></i>Inconclusive: too little data</span><span><i class="sw" style="background:var(--stopbg);border-color:var(--stop)"></i>Set aside</span><span><i class="sw" style="background:var(--runbg);border-color:var(--run)"></i>Open or in progress</span><span><i class="sw" style="background:var(--todobg);border-color:var(--todo)"></i>Not done yet</span><span>Read from left to right. Thick borders lead to the current work. Click a box for its explanation and links (dashed lines).</span></div>
+  <div class="legend"><span><i class="sw" style="background:var(--okbg);border-color:var(--ok)"></i>Supported or passed</span><span><i class="sw" style="background:var(--badbg);border-color:var(--bad)"></i>Rejected: tested and found wrong</span><span><i class="sw" style="background:var(--gatebg);border-color:var(--gate)"></i>Check failed: the idea was not tested</span><span><i class="sw" style="background:var(--weakbg);border-color:var(--weak)"></i>Inconclusive: too little data</span><span><i class="sw" style="background:var(--stopbg);border-color:var(--stop)"></i>Set aside</span><span><i class="sw" style="background:var(--runbg);border-color:var(--run)"></i>Open or in progress</span><span><i class="sw" style="background:var(--todobg);border-color:var(--todo)"></i>Not done yet</span><span>Read from left to right. Thick borders lead to the current work. Click a box for its explanation.</span><span><i class="lk" style="color:#1d7f8c"></i>Result used as the basis for a later step</span><span><i class="lk" style="color:#7a5aa6;border-top-style:dotted"></i>Tools used by a later step</span><span><i class="lk" style="color:#b3362f"></i>Claim withdrawn because of a later step</span></div>
 </header>
 <section id="startview"><div class="page">
 <h2>What does this project ask?</h2>
@@ -1722,7 +1723,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 document.querySelectorAll('#startview .page>*').forEach(b=>annotate(b,TE,true));
 let id=0;(function prep(n,p){n.id=id++;n.p=p;n.open=true;(n.c||[]).forEach(c=>prep(c,n));})(T,null);
 const svg=document.getElementById('svg');const NS='http://www.w3.org/2000/svg';
-const W=280,H=66,GX=56,GY=12;let sel=null,hits=null;
+const W=280,H=66,GX=100,GY=12;let sel=null,hits=null;
 function vis(n){return n.open&&n.c?n.c:[];}
 function layout(){let y=0;(function walk(n,d){n.x=d*(W+GX)+20;const k=vis(n);if(!k.length){n.y=y;y+=H+GY;}else{k.forEach(c=>walk(c,d+1));n.y=(k[0].y+k[k.length-1].y)/2;}})(T,0);return y;}
 function el(t,a,par){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);par&&par.appendChild(e);return e;}
@@ -1754,13 +1755,19 @@ const XC={abs:["#1d7f8c","6 4"],infra:["#7a5aa6","2 3"],ref:["#b3362f","6 4"]};
 function xfind(list,pre){return list.find(n=>n.n.split('\n')[0].startsWith(pre));}
 function drawX(all){const defs=el('defs',{},svg);
  for(const k in XC){const m=el('marker',{id:'xa-'+k,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},defs);el('path',{d:'M0,0 L10,5 L0,10 z',fill:XC[k][0]},m);}
- const lab=document.createElementNS(NS,'g');const cnt={};
- XL.forEach(([fa,fb,txt,kind])=>{const a=xfind(all,fa),b=xfind(all,fb);if(!a||!b||(sel!==a&&sel!==b))return;const i=cnt[fa]=(cnt[fa]||0)+1;
-  const ya=a.y+10+H/2,yb=b.y+10+H/2;let d,lx,ly;
-  if(Math.abs(a.x-b.x)<1){const bx=a.x+W+10+i*8;d=`M${a.x+W},${ya} C${bx},${ya} ${bx},${yb} ${a.x+W},${yb}`;lx=bx-4;ly=(ya+yb)/2;}
-  else{const fw=b.x>a.x,x1=fw?a.x+W:a.x,x2=fw?b.x:b.x+W,mx=(x1+x2)/2,off=(i-1)*14;d=`M${x1},${ya+off} C${mx},${ya+off} ${mx},${yb} ${x2},${yb}`;lx=mx;ly=(ya+off+yb)/2;}
-  el('path',{d,class:'xlink',stroke:XC[kind][0],'stroke-dasharray':XC[kind][1],'marker-end':`url(#xa-${kind})`},svg);
-  const t=el('text',{x:a.x+W+8,y:ya-8+(i-1)*13,'text-anchor':'start',class:'xlab',fill:XC[kind][0]},lab);t.textContent=XW[kind]+' → '+pt(b);});
+ const lab=document.createElementNS(NS,'g');
+ // Always drawn. If one end is folded away, the line goes to its nearest visible parent. The selected box's lines are stronger; the side panel names them.
+ const full=[];(function w(n){full.push(n);(n.c||[]).forEach(w);})(T);const shown=new Set(all),up=n=>{while(n&&!shown.has(n))n=n.p;return n;},under=(p,n)=>{for(;n;n=n.p)if(n===p)return true;return false;};
+ const L=[],done=new Set();XL.forEach(([fa,fb,txt,kind])=>{const A=xfind(full,fa),B=xfind(full,fb);if(!A||!B)return;const a=up(A),b=up(B),key=a.id+'-'+b.id;
+  if(a===b||((a!==A||b!==B)&&(under(a,b)||under(b,a)))||done.has(key))return;done.add(key);L.push({a,b,B,kind,on:sel===a||sel===b});});
+ const port={},lane={},slot=(n,side)=>{const k=n.id+side,c=port[k]=(port[k]||0)+1;return [0,-9,9,-18,18,-26,26][(c-1)%7];};
+ // Links inside one column, or to the next column, each get their own vertical lane in the gap: short ones inside, long ones outside.
+ L.forEach(l=>{const {a,b}=l;l.col=Math.abs(a.x-b.x)<1?0:Math.abs(b.x-a.x-W-GX)<1?1:2;l.len=Math.abs(a.y-b.y);});
+ L.sort((p,q)=>p.col-q.col||p.len-q.len).forEach(l=>{if(l.col<2&&l.len>1){const k=l.a.x;l.bx=k+W+12+(lane[k]=(lane[k]||0)+1)*8%(GX-20);}});
+ L.sort((p,q)=>p.on-q.on);L.forEach(({a,b,B,kind,on,col,bx})=>{const fw=b.x>a.x,ya=a.y+10+H/2+slot(a,fw||!col?'r':'l'),yb=b.y+10+H/2+slot(b,!col||!fw?'r':'l'),x2=!col||!fw?b.x+W:b.x;let d;
+  if(bx&&Math.abs(yb-ya)>16){const v=yb>ya?8:-8;d=`M${a.x+W},${ya} H${bx-6} Q${bx},${ya} ${bx},${ya+v} V${yb-v} Q${bx},${yb} ${bx+(col?6:-6)},${yb} H${x2}`;}
+  else{const x1=fw?a.x+W:a.x,mx=(x1+x2)/2;d=`M${x1},${ya} C${mx},${ya} ${mx},${yb} ${x2},${yb}`;}
+  el('path',{d,class:'xlink'+(on?' on':''),stroke:XC[kind][0],'stroke-dasharray':XC[kind][1],'marker-end':`url(#xa-${kind})`},svg);});
  return lab;}
 function xlinksOf(n){const f=n.n.split('\n')[0],o=[],i=[],all=[];(function w(m){all.push(m);(m.c||[]).forEach(w);})(T);XL.forEach(([fa,fb,txt,kind])=>{const A=xfind(all,fa),B=xfind(all,fb);if(!A||!B)return;if(A===n)o.push(`${XW[kind]}: ${pt(B)}`);if(B===n)i.push(kind==='ref'?`led to withdrawing: ${pt(A)}`:`builds on: ${pt(A)}`);});return [o,i];}
 function pill(s,row){const [b,f,tag,vi]=S[s]||S.info;const lab=row?vi:tag;return `<span class="pill" style="color:${cssv(b)};border-color:${cssv(b)};background:${cssv(f)}">${lab}</span>`;}
