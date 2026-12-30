@@ -1744,19 +1744,18 @@ function draw(){svg.innerHTML='';const h=layout()+30;let maxx=0;
    g.addEventListener('click',()=>{if(sel===n&&n.c){n.open=!n.open;}sel=n;show(n);draw();});});
  svg.appendChild(XLAB);svg.setAttribute('width',maxx+40);svg.setAttribute('height',h);}
 // Cross-links (added 2026-12-16): an earlier branch used as a premise by a later one. Matched by the first line of the node name.
-const XL=[["C4:","Gate B: P1","làm tiền đề cho","abs"],["C4:","Hướng C","làm tiền đề cho","abs"],
- ["TSDF sweep","Dose-response","làm tiền đề cho","abs"],["TSDF sweep","Gate B: P1","làm tiền đề cho (RPE@effd)","abs"],
- ["Gate A + đóng băng","Gate B: P1","hạ tầng","infra"],
- ["Gate B: P1","Hướng C","làm tiền đề cho","abs"],["Gate B: P1","VIO live: chẩn đoán","P1-real → làm tiền đề cho","abs"],["Gate B: P1","A8:","P1-real → làm tiền đề cho","abs"],
- ["C6:","VIO live: chẩn đoán","bị bác bởi","ref"],
- ["H3: mapper","Nghiên cứu VIO live","bài học null gate →","abs"],["VIO live ~30","Nghiên cứu VIO live","được triển khai ở","abs"]];
-const XW={abs:'basis for',infra:'gives tools to',ref:'withdrawn after'};
+const XL=[["C4:","Gate B: P1","basis for","abs"],["C4:","Hướng C","basis for","abs"],
+ ["TSDF sweep","Dose-response","basis for","abs"],["TSDF sweep","Gate B: P1","corrected age formula used in","abs"],
+ ["Gate A + đóng băng","Gate B: P1","tools and locked plan for","infra"],
+ ["Gate B: P1","Hướng C","basis for","abs"],["Gate B: P1","VIO live: chẩn đoán","its VIO part led to","abs"],["Gate B: P1","A8:","its VIO part led to","abs"],
+ ["C6:","VIO live: chẩn đoán","withdrawn after","ref"],
+ ["H3: mapper","Nghiên cứu VIO live","false-alarm lesson used in","abs"],["VIO live ~30","Nghiên cứu VIO live","carried out in","abs"]];
 const XC={abs:["#1d7f8c","6 4"],infra:["#7a5aa6","2 3"],ref:["#b3362f","6 4"]};
 function xfind(list,pre){return list.find(n=>n.n.split('\n')[0].startsWith(pre));}
 function drawX(all){const defs=el('defs',{},svg);
  for(const k in XC){const m=el('marker',{id:'xa-'+k,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},defs);el('path',{d:'M0,0 L10,5 L0,10 z',fill:XC[k][0]},m);}
  const lab=document.createElementNS(NS,'g');
- // Always drawn. If one end is folded away, the line goes to its nearest visible parent. The selected box's lines are stronger; the side panel names them.
+ // Always drawn. If one end is folded away, the line goes to its nearest visible parent. The selected box's lines are stronger. Notes sit to the right of the lanes, on the row of the box the line starts from.
  const full=[];(function w(n){full.push(n);(n.c||[]).forEach(w);})(T);const shown=new Set(all),up=n=>{while(n&&!shown.has(n))n=n.p;return n;},under=(p,n)=>{for(;n;n=n.p)if(n===p)return true;return false;};
  const L=[],done=new Set();XL.forEach(([fa,fb,txt,kind])=>{const A=xfind(full,fa),B=xfind(full,fb);if(!A||!B)return;const a=up(A),b=up(B),key=a.id+'-'+b.id;
   if(a===b||((a!==A||b!==B)&&(under(a,b)||under(b,a)))||done.has(key))return;done.add(key);L.push({a,b,B,kind,on:sel===a||sel===b});});
@@ -1768,8 +1767,10 @@ function drawX(all){const defs=el('defs',{},svg);
   if(bx&&Math.abs(yb-ya)>16){const v=yb>ya?8:-8;d=`M${a.x+W},${ya} H${bx-6} Q${bx},${ya} ${bx},${ya+v} V${yb-v} Q${bx},${yb} ${bx+(col?6:-6)},${yb} H${x2}`;}
   else{const x1=fw?a.x+W:a.x,mx=(x1+x2)/2;d=`M${x1},${ya} C${mx},${ya} ${mx},${yb} ${x2},${yb}`;}
   el('path',{d,class:'xlink'+(on?' on':''),stroke:XC[kind][0],'stroke-dasharray':XC[kind][1],'marker-end':`url(#xa-${kind})`},svg);});
+ const rows={};XL.forEach(([fa,fb,txt,kind])=>{const A=xfind(full,fa),B=xfind(full,fb);if(!A||!B)return;const a=up(A),b=up(B);if(a===b||((a!==A||b!==B)&&(under(a,b)||under(b,a))))return;(rows[a.id]=rows[a.id]||{a,t:[]}).t.push([(a===A?'':pt(A)+': ')+txt+' → '+pt(B),kind,sel===a||sel===b]);});
+ Object.values(rows).forEach(({a,t})=>t.forEach(([q,kind,on],i)=>{const e=el('text',{x:a.x+W+GX+6,y:a.y+10+H/2+4+(i-(t.length-1)/2)*15,class:'xlab'+(on?' on':''),fill:XC[kind][0]},lab);e.textContent=q;}));
  return lab;}
-function xlinksOf(n){const f=n.n.split('\n')[0],o=[],i=[],all=[];(function w(m){all.push(m);(m.c||[]).forEach(w);})(T);XL.forEach(([fa,fb,txt,kind])=>{const A=xfind(all,fa),B=xfind(all,fb);if(!A||!B)return;if(A===n)o.push(`${XW[kind]}: ${pt(B)}`);if(B===n)i.push(kind==='ref'?`led to withdrawing: ${pt(A)}`:`builds on: ${pt(A)}`);});return [o,i];}
+function xlinksOf(n){const f=n.n.split('\n')[0],o=[],i=[],all=[];(function w(m){all.push(m);(m.c||[]).forEach(w);})(T);XL.forEach(([fa,fb,txt,kind])=>{const A=xfind(all,fa),B=xfind(all,fb);if(!A||!B)return;if(A===n)o.push(`${txt}: ${pt(B)}`);if(B===n)i.push(kind==='ref'?`led to withdrawing: ${pt(A)}`:`builds on: ${pt(A)}`);});return [o,i];}
 function pill(s,row){const [b,f,tag,vi]=S[s]||S.info;const lab=row?vi:tag;return `<span class="pill" style="color:${cssv(b)};border-color:${cssv(b)};background:${cssv(f)}">${lab}</span>`;}
 function show(n){const box=document.getElementById('info');
  const chain=[];let q=n;while(q){chain.unshift(pt(q));q=q.p;}const p=pl(n);
