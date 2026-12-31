@@ -12,13 +12,13 @@ Scoring by relative instead of absolute error is not new: see [Burgard et al. (2
 
 **What counts as dangerous:** a map check is dangerous when more than 1 % of the counted cells show over 0.30 m more free distance than the reference. Counted cells are close to an obstacle, near the path ahead, and seen by the map being scored; unseen cells are left out. The reference is the largest free distance over 16 maps built from the true path.
 
-## Status on 30 December 2026
+## Status on 31 December 2026
 
 | Question | Result so far |
 |---|---|
 | Does RPE@effd beat aligned absolute trajectory error (ATE)? | Yes with artificial error: ΔAUC +0.242, 95 % interval [+0.212, +0.273], positive in 12 of 12 simulated flights (confirmatory) |
 | Does it beat RPE over a fixed 5 s window? | No detectable advantage: ΔAUC +0.010, 95 % interval [−0.008, +0.028], inside the ±0.03 margin fixed in the plan |
-| Does the result hold for error made by VIO software? | Not known. Two pilots (S2 and S2b) gave too little usable data to decide. A small exploratory trial that blacks out the camera on purpose, on flights already recorded, comes next |
+| Does the result hold for error made by VIO software? | Not known. Two pilots (S2 and S2b) gave too little usable data to decide. An exploratory trial that blacked out the camera on purpose met its three criteria on 3 of 3 flights: the map became dangerous, then recovered within about 4 to 11 seconds, while ATE stayed high. A confirmatory experiment is being designed |
 
 AUC scores one measure from 0 to 1 for separating dangerous maps from safe ones (0.5 is a coin flip). ΔAUC is the difference between two measures.
 
