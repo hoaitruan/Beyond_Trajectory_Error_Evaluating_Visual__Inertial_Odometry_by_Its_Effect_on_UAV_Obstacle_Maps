@@ -1787,7 +1787,7 @@ print(auc(rpe, hazard), auc(ate, hazard), paired_delta_auc(rpe, ate, hazard))
 <p>Ba phụ lục trong nhật ký: sửa lỗi một dòng trước lần chạy VIO đầu tiên; đổi sang 2 worker theo yêu cầu của người dùng; thay script dựng bản đồ vì bản đầu tự tạo thư mục khiến chương trình từ chối chạy (chưa có bản đồ nào được dựng). Văn bản kế hoạch không đổi.</p>
 <h2>Bước tiếp theo</h2>
 <p>Theo kế hoạch, đạt cả ba tiêu chí thì thiết kế thí nghiệm xác nhận, với kế hoạch và số chuyến riêng, chốt trước khi chạy.</p>
-<p><em>Ghi thêm 31/12:</em> các chuyến bay cũ không dùng để xác nhận được. Các chuyến cùng world và cùng tuyến đi theo một quỹ đạo nên gần như là bản sao của nhau; ở Hướng C, 97 % phương sai nằm giữa các tổ hợp world và tuyến. Zigzag bị loại vì có sẵn ảnh đen, nên dữ liệu cũ chỉ còn một world. Muốn xác nhận phải có nhiều world mới. Đề xuất gộp phần che ảnh vào thí nghiệm world mới đang chờ duyệt.</p></template>
+<p><em>Ghi thêm 31/12:</em> các chuyến bay cũ không dùng để xác nhận được. Các chuyến cùng world và cùng tuyến đi theo một quỹ đạo nên gần như là bản sao của nhau; ở Hướng C, 97 % phương sai nằm giữa các tổ hợp world và tuyến. Zigzag bị loại vì có sẵn ảnh đen, nên dữ liệu cũ chỉ còn một world. Muốn xác nhận phải có nhiều world mới. Phần che ảnh được gộp vào thí nghiệm world mới (chọn ngày 31/12, xem kế hoạch Capstone 2).</p></template>
 <template id="tab24" data-name="Kế hoạch Capstone 2" data-kind="file" data-note="Viết trực tiếp trong trang này ngày 31/12/2026. Bản chờ duyệt lần cuối, chưa chốt, chưa chạy gì."><h1>Kế hoạch Capstone 2: khi nào cần biết trí nhớ của bản đồ</h1>
 <p>Viết ngày 31/12/2026. <b>Trạng thái: chờ duyệt.</b> Đã chọn bằng thẻ: thí nghiệm chính dùng sai số tiêm trên tuyến có quay lại (30/12), 8 world mới với 16 chuyến (31/12), kiểm trên dữ liệu thật bằng dataset công khai thay cho mua camera D435i (31/12). Kế hoạch này được viết sau khi đã xem kết quả Hướng C, S2, S2b và thử che ảnh.</p>
 <h2>Điều cần kiểm</h2>
@@ -1867,10 +1867,24 @@ print(auc(rpe, hazard), auc(ate, hazard), paired_delta_auc(rpe, ate, hazard))
 <ul><li>S3 với 30 chuyến VIO live: S2 và S2b cho thấy power không đủ với thiết kế đó.</li>
 <li>Nối bản đồ với planner, và mapper thứ ba.</li>
 <li>Basalt trên bag cũ và EuRoC: chuyển thành tùy chọn. Đây là thay đổi so với lựa chọn ngày 25/12.</li></ul>
-<h2>Đang chờ quyết định</h2>
-<ul><li>Gộp thử che ảnh vào 8 world mới: 5 bản đồ cho mỗi chuyến quay lại, tổng 40 bản đồ, có decay, chạy lại cuVSLAM từ bag, so RPE@effd với APE-posyaw, đơn vị là world. Nếu gộp, báo cáo phải nói rõ là đã đổi điều R12, vốn không cho bay thêm để nghiên cứu VIO. Việc này không ảnh hưởng 1.120 bản đồ ở trên.</li></ul>
+<h2>Che ảnh có kiểm soát trên 8 world mới (H4, RQ2a)</h2>
+<p>Đã chọn bằng thẻ ngày 31/12: gộp phép xác nhận của thử che ảnh vào thí nghiệm này. Phần này dùng sai số do chính VIO tạo ra khi mất hình, thay cho sai số tiêm. Không ảnh hưởng 1.120 bản đồ ở trên.</p>
+<p><strong>Thay đổi so với báo cáo.</strong> Điều R12 ghi rằng nếu S2b trượt thì không bay thêm cho RQ2a. Phần này dùng chung chuyến bay của thí nghiệm chính, nhưng vẫn là quay lại với RQ2a, nên báo cáo phải ghi rõ đã đổi điều này và lý do: thử che ảnh cho thấy sai số của VIO có thể tạo đủ lượt nguy hiểm để so sánh.</p>
+<ul><li><strong>Dữ liệu:</strong> 8 chuyến quay lại. cuVSLAM chạy lại từ bag, bản đồ có decay của nvblox.</li>
+<li><strong>5 điều kiện mỗi chuyến:</strong> không che; che 1 và 2 giây ở chỗ quay đầu; che 1 và 2 giây trên đoạn thẳng. Tổng 40 bản đồ, ước tính 4 đến 11 giờ máy với 2 worker, dùng chung bản đồ chuẩn và null ở trên.</li>
+<li><strong>Vị trí che theo luật, không chọn bằng mắt:</strong> chỗ quay đầu là giữa đoạn quay; đoạn thẳng là giữa đoạn thẳng dài nhất trước chỗ quay đầu. Script lấy cả hai từ ground truth. Sau khi hết che phải còn ít nhất 15 giây bay để thấy bản đồ hồi phục.</li>
+<li><strong>H4:</strong> với mỗi world, gộp các lượt của 5 bản đồ rồi tính AUC của RPE@effd trừ AUC của APE-posyaw. Đạt khi trung bình 8 world ít nhất 0,10 <strong>và</strong> phép thử đổi dấu chính xác hai phía có p dưới 0,05. World có ít hơn 5 lượt nguy hiểm hoặc 5 lượt an toàn thì ghi hiệu bằng 0, không bị loại.</li>
+<li><strong>Báo cáo thêm, không dùng để quyết định:</strong> RPE@effd so với cửa sổ cố định tốt nhất; thời gian từ lúc hết che đến lượt nguy hiểm cuối; từng điều kiện riêng.</li>
+<li><strong>VIO hỏng:</strong> luật cũ (tốc độ, cú nhảy) không thấy được lỗi mất hướng, nên thêm hai dấu hiệu: cuVSLAM báo mất dấu, và sai số hướng tăng đột ngột. Đây là số liệu báo cáo riêng, không dùng để loại lượt nào.</li></ul>
+<p>H4 trả lời câu hỏi khác H1 và có luật riêng ở mức 0,05. Báo cáo phải nói rõ có hai phép thử chính, và H4 đạt không cứu được H1 nếu H1 trượt.</p>
+<table><thead><tr><th>Hiệu trung bình thật</th><th>SD giữa các world 0,15</th><th>SD 0,25</th></tr></thead><tbody>
+<tr><td>0,10</td><td>0,32</td><td>0,16</td></tr>
+<tr><td>0,20</td><td>0,88</td><td>0,48</td></tr>
+<tr><td>0,38 (bằng lần thử)</td><td>trên 0,99</td><td>0,94</td></tr></tbody></table>
+<p>Bảng là xác suất đạt cả hai điều kiện của H4 với 8 world, tính bằng mô phỏng. SD giữa các world chưa biết, vì lần thử chỉ có một world. Nếu 2 world bị ghi bằng 0 thì các số này giảm, ví dụ từ 0,88 còn 0,55.</p>
+<p>Giới hạn: thời điểm và độ dài che do ta đặt, nên H4 không cho biết VIO mất hình thường xuyên đến đâu. APE vẫn cao sau khi VIO hồi phục là điều đoán trước được một phần từ định nghĩa của nó.</p>
 <h2>Giới hạn</h2>
-<ul><li>Thí nghiệm chính dùng sai số tiêm. Nó không trả lời RQ2a cho sai số do VIO tự tạo.</li>
+<ul><li>Thí nghiệm chính dùng sai số tiêm. Nó không trả lời RQ2a cho sai số do VIO tự tạo; chỉ phần che ảnh (H4) chạm tới câu hỏi đó, với lỗi do ta gây ra.</li>
 <li>Mô phỏng, một mapper, một mô hình drone, bốn kiểu hình học do ta chọn.</li>
 <li>Giả thuyết được rút ra từ dữ liệu cũ, nên chỉ dữ liệu của 8 world mới được tính là xác nhận. Các chuyến S2, S2b và Hướng C không được gộp vào.</li>
 <li>Bài gần nhất tìm được là Chen, Zheng và Wu, arXiv 2612.10264 (12/2026), đo khoảng cách an toàn bị ước lượng quá cao khi dùng pose từ stereo VO. Bài đó không xét ATE, RPE hay decay. Tìm trên web, arXiv, OpenAlex và Crossref, không gồm Google Scholar.</li></ul>
