@@ -1657,6 +1657,7 @@ print(auc(rpe, hazard), auc(ate, hazard), paired_delta_auc(rpe, ate, hazard))
 <tr><td>Như trên, tắt IMU</td><td>Sai hướng 52°. IMU có tác dụng.</td></tr>
 <tr><td>Như trên, đặt con quay = 0 hoặc đảo dấu</td><td>Sai nặng ngay cả khi có ảnh. Quy ước dấu của ta là đúng.</td></tr></tbody></table>
 <p>Kiểm tra IMU này chỉ áp dụng cho cuVSLAM chạy lại từ bag (S0, S2, S2b). Node cuVSLAM chạy live ở Gate B dùng cùng thư viện nhưng chưa được kiểm tra riêng. </p>
+<p><em>Ghi thêm 31/12:</em> đo độ sáng ảnh của các bag cũ cho thấy tuyến zigzag nào cũng có đoạn gần như đen, còn pillar forest thì không có đoạn nào. Ở các chuyến đi-về trên zigzag của Gate B và S2, đoạn đen dài khoảng 4 giây, nằm ngay trước hoặc trong lúc quay đầu; S2b còn có hai đoạn khoảng 2 giây ở cả hai cú xoay. Vì vậy các cú nhảy của cuVSLAM lúc quay đầu ở S0, Gate B và S2 có thể đến từ ảnh đen, không phải từ bản thân việc quay. Đây là giả thuyết, chưa thử. Trên zigzag, tác động của ảnh đen và của cú quay không tách được khỏi nhau. Nguồn: thư mục bo_confirm_facts_20261231 trên laptop.</p>
 <h3>cuVSLAM chạy live cũng mất hướng</h3>
 <p>Ở cùng cú xoay đầu tiên, cuVSLAM chạy live trong chuyến bay hầu như không có cú nhảy trên 1 m, nhưng mất khoảng 40° hướng:</p>
 <table><thead><tr><th>Chuyến zigzag</th><th>Thay đổi sai số hướng</th><th>Bước nhảy trên 1 m</th><th>Sai vị trí lớn nhất</th></tr></thead><tbody>
@@ -1785,7 +1786,8 @@ print(auc(rpe, hazard), auc(ate, hazard), paired_delta_auc(rpe, ate, hazard))
 <h2>Sự cố khi chạy</h2>
 <p>Ba phụ lục trong nhật ký: sửa lỗi một dòng trước lần chạy VIO đầu tiên; đổi sang 2 worker theo yêu cầu của người dùng; thay script dựng bản đồ vì bản đầu tự tạo thư mục khiến chương trình từ chối chạy (chưa có bản đồ nào được dựng). Văn bản kế hoạch không đổi.</p>
 <h2>Bước tiếp theo</h2>
-<p>Theo kế hoạch, đạt cả ba tiêu chí thì thiết kế thí nghiệm xác nhận, với kế hoạch và số chuyến riêng, chốt trước khi chạy.</p></template>
+<p>Theo kế hoạch, đạt cả ba tiêu chí thì thiết kế thí nghiệm xác nhận, với kế hoạch và số chuyến riêng, chốt trước khi chạy.</p>
+<p><em>Ghi thêm 31/12:</em> các chuyến bay cũ không dùng để xác nhận được. Các chuyến cùng world và cùng tuyến đi theo một quỹ đạo nên gần như là bản sao của nhau; ở Hướng C, 97 % phương sai nằm giữa các tổ hợp world và tuyến. Zigzag bị loại vì có sẵn ảnh đen, nên dữ liệu cũ chỉ còn một world. Muốn xác nhận phải có nhiều world mới. Đề xuất gộp phần che ảnh vào thí nghiệm world mới đang chờ duyệt.</p></template>
 
 <footer>Numbers are copied from the project log and report and were not rechecked against the raw result files. Plain-language text: 25 December 2026, revised 31 December 2026.</footer>
 
