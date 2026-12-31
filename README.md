@@ -12,7 +12,7 @@ Scoring by relative instead of absolute error is not new: see [Burgard et al. (2
 
 **What counts as dangerous:** a map check is dangerous when more than 1 % of the counted cells show over 0.30 m more free distance than the reference. Counted cells are close to an obstacle, near the path ahead, and seen by the map being scored; unseen cells are left out. The reference is the largest free distance over 16 maps built from the true path.
 
-## Status on 31 December 2026
+## Status on 1 January 2027
 
 | Question | Result so far |
 |---|---|
