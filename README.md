@@ -20,7 +20,7 @@ Scoring by relative instead of absolute error is not new: see [Burgard et al. (2
 | Does it beat RPE over a fixed 5 s window? | No detectable advantage: ΔAUC +0.010, 95 % interval [−0.008, +0.028], inside the ±0.03 margin fixed in the plan |
 | Does the result hold for error made by VIO software? | Not known. Two pilots (S2 and S2b) gave too little usable data to decide. An exploratory trial that blacked out the camera on purpose met its three criteria on 3 of 3 flights: the map became dangerous, then recovered within about 4 to 11 seconds, while ATE stayed high |
 
-**Next:** a plan for a new confirmatory experiment is written and waiting for approval; nothing is running. It uses artificial error on 8 new simulated worlds (16 flights) and asks when knowing the map's memory beats the best fixed time window. The same flights also carry 40 extra maps with a controlled image blackout, to test whether relative error beats absolute error (APE) when the VIO itself makes the error. A check on a public real-sensor dataset is planned after it.
+**Next:** a plan for a new confirmatory experiment was approved on 31 December. Checks on old flights come first; no new flight has been made. It uses artificial error on 8 new simulated worlds (16 flights) and asks when knowing the map's memory beats the best fixed time window. The same flights also carry 40 extra maps with a controlled image blackout, to test whether relative error beats absolute error (APE) when the VIO itself makes the error. A check on a public real-sensor dataset is planned after it.
 
 AUC scores one measure from 0 to 1 for separating dangerous maps from safe ones (0.5 is a coin flip). ΔAUC is the difference between two measures.
 
