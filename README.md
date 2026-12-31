@@ -6,7 +6,7 @@ A drone without GPS estimates its position from a camera and motion sensors (vis
 
 - A statistical test, planned in advance, of which trajectory error measures separate dangerous obstacle maps from safe ones.
 - RPE@effd, a relative pose error measured over the time the map effectively remembers.
-- A way to score dangerous maps, checked for false alarms on two separate sets of near-zero-error replays: 0 of 128 were flagged on 8 flights not used to develop it, and 6 of 192 (4 of 6 flights) in a later pilot. Whether it fires on a map known to be dangerous has not been tested yet.
+- A way to score dangerous maps, checked for false alarms on two separate sets of near-zero-error replays: 0 of 128 were flagged on 8 flights not used to develop it, and 6 of 192 (4 of 6 flights) in a later pilot. On maps that do not forget old data, 0 of 128 were flagged. In a test with a known answer (an obstacle near the path removed from the depth images) it fired in 12 of 12 flights. Both tests used two simulated worlds.
 
 Scoring by relative instead of absolute error is not new: see [Burgard et al. (2009)](https://doi.org/10.1109/IROS.2009.5354691) and [Kümmerle et al. (2009)](https://doi.org/10.1007/s10514-009-9155-6).
 
@@ -20,7 +20,7 @@ Scoring by relative instead of absolute error is not new: see [Burgard et al. (2
 | Does it beat RPE over a fixed 5 s window? | No detectable advantage: ΔAUC +0.010, 95 % interval [−0.008, +0.028], inside the ±0.03 margin fixed in the plan |
 | Does the result hold for error made by VIO software? | Not known. Two pilots (S2 and S2b) gave too little usable data to decide. An exploratory trial that blacked out the camera on purpose met its three criteria on 3 of 3 flights: the map became dangerous, then recovered within about 4 to 11 seconds, while ATE stayed high |
 
-**Next:** a plan for a new confirmatory experiment was approved on 31 December. Checks on old flights come first; no new flight has been made. It uses artificial error on 8 new simulated worlds (16 flights) and asks when knowing the map's memory beats the best fixed time window. The same flights also carry 40 extra maps with a controlled image blackout, to test whether relative error beats absolute error (APE) when the VIO itself makes the error. A check on a public real-sensor dataset is planned after it.
+**Next:** a plan for a new confirmatory experiment was approved on 31 December. Two checks on old flights had to pass first, and both did on 31 December; no new flight has been made. It uses artificial error on 8 new simulated worlds (16 flights) and asks when knowing the map's memory beats the best fixed time window. The same flights also carry 40 extra maps with a controlled image blackout, to test whether relative error beats absolute error (APE) when the VIO itself makes the error. A check on a public real-sensor dataset is planned after it.
 
 AUC scores one measure from 0 to 1 for separating dangerous maps from safe ones (0.5 is a coin flip). ΔAUC is the difference between two measures.
 
