@@ -2,6 +2,47 @@
 
 A drone without GPS estimates its position from a camera and motion sensors (visual–inertial odometry, VIO) and builds an obstacle map from that estimate. If the estimate is wrong, the map can show free space where there is an obstacle. This project asks when positioning error makes an obstacle map dangerous, and which error measure tells us so.
 
+## Research questions
+
+**Main question:** when does positioning error make an obstacle map dangerous, and which error measure tells us so?
+
+| | Question | Answer so far |
+|---|---|---|
+| RQ1 | Can the "dangerous map" score be trusted? | Yes, in two simulated worlds: it fired when an obstacle was removed and stayed silent for near-zero error |
+| RQ2a | Does relative error separate dangerous maps better than absolute error? | Yes with artificial error. Not answered for error made by VIO software |
+| RQ2b | Does knowing how long the map remembers beat a fixed 5-second window? | No detectable advantage with the standard map setting. Now being tested in 8 new worlds |
+| RQ3 | Which kinds of error does the measure miss? | Sudden jumps and steps (exploratory) |
+| RQ4 | Does the damage happen in a few events, such as turns? | Not answered |
+
+RPE@effd is the error in the drone's motion over the time the map effectively remembers. Absolute error is the distance between the estimated and the true position after lining up the two paths. AUC, used below, scores a measure from 0 to 1 for separating dangerous maps from safe ones (0.5 is a coin flip).
+
+### Is the answer obvious?
+
+"A bigger positioning error gives a worse map" sounds obvious, but the old flights do not show it for absolute error. The table gives the share of map checks that were dangerous, by size of error, in the main experiment (artificial error, 6,560 checks).
+
+| Error at the moment of the check (m) | < 0.05 | 0.05–0.1 | 0.1–0.2 | 0.2–0.3 | 0.3–0.5 | 0.5–1 | > 1 |
+|---|---|---|---|---|---|---|---|
+| Absolute error (aligned) | 1 % | 17 % | 16 % | 24 % | 23 % | 27 % | 20 % |
+| RPE@effd | 1 % | 1 % | 3 % | 15 % | 27 % | 71 % | 73 % |
+
+- Of 3,443 checks with an absolute error of 0.30 m or more, 78 % were safe.
+- Of 988 dangerous checks, 23 % had an absolute error below 0.30 m.
+- At the same moment of the same flight, when one map was dangerous and another safe, the dangerous one had the smaller absolute error in 20 % of pairs. For RPE@effd it was 3.5 %, for RPE over 5 seconds 5.0 %.
+
+This is a description of old data, made after the results were known. It covers 4 world–route combinations, and the percentages depend on the mix of error profiles used.
+
+## Hypotheses being tested now
+
+Fixed on 1 January 2027, before the first new flight. The unit is the world (8 worlds). Within a world, the recorded flight, the depth images and the map settings stay the same, and only the error changes. The outcome is AUC. p comes from an exact sign-flip test over the 8 worlds.
+
+| | Hypothesis | Supported only if |
+|---|---|---|
+| H1 | When the map does not forget and the drone returns, RPE@effd beats (a) the best fixed time window, (b) the age of the map data alone, and (c) recent drift rate × age | Mean gain ≥ 0.03 and p < 0.05 in all three |
+| H2 | Gain (a) is larger when the drone returns than on a one-way route | Mean > 0 and p < 0.05, corrected for two tests |
+| H3 | Gain (a) is larger when the map does not forget than with nvblox's standard forgetting | Same as H2 |
+| H4 | After a camera blackout, when the VIO makes the error itself, RPE@effd beats absolute error | Mean gain ≥ 0.10 and p < 0.05 |
+| H5 | With cuVSLAM's own error, no blackout and a map that does not forget, RPE@effd beats the best fixed window | Mean gain ≥ 0.03 and p < 0.05 |
+
 ## What the project contributes
 
 - A statistical test, planned in advance, of which trajectory error measures separate dangerous obstacle maps from safe ones.
@@ -24,9 +65,31 @@ Scoring by relative instead of absolute error is not new: see [Burgard et al. (2
 
 AUC scores one measure from 0 to 1 for separating dangerous maps from safe ones (0.5 is a coin flip). ΔAUC is the difference between two measures.
 
+## Setup
+
+| | |
+|---|---|
+| Drone and simulator | PX4 x500 in Gazebo Harmonic, ROS 2 Humble, one laptop (RTX 4060, 8 GB) |
+| Mapping | nvblox, 5 cm cells, truncation 4 cells. Standard forgetting (half-life 2.8 s) or none |
+| VIO software | cuVSLAM and OpenVINS |
+| Main experiment (finished) | 12 flights (2 worlds × 2 routes × 3 repeats), 6,944 map checks per map setting, 988 dangerous with standard forgetting and 1,602 without |
+| Artificial error in that experiment | 8 profiles: position or heading × steady drift, drift then stop, late drift, one jump |
+| New experiment (running) | 8 worlds, 16 flights, 1,208 maps |
+
+## What could mislead the results
+
+| Possible problem | What was done | Still missing |
+|---|---|---|
+| Map grid effects: a shift of 1–2 cm can erase a wall | The reference is taken over 16 shifted grids, and false alarms were tested | Only one cell size (5 cm) was tried |
+| The limits 0.30 m and 1 % | The main result holds at 16 combinations of limits | |
+| The planner avoids places where the map is bad | Cannot happen: flights follow fixed routes and are replayed with different errors | |
+| The true path leaks into the scored map | The scored map uses only the path with error. The true path builds the reference and measures the error | The measure needs the true path, so it is an evaluation tool, not an in-flight warning |
+| Depth noise, camera calibration | Not varied | A controlled test |
+| Camera timestamps | An early test in October used the old scoring | A repeat with the current scoring |
+
 ## How to read it
 
-Download [`dfrog_mindmap_20261225.html`](dfrog_mindmap_20261225.html) (6.5 MB) and open it in a browser. GitHub shows only its source code. The file has three views:
+Download [`dfrog_mindmap_20261225.html`](dfrog_mindmap_20261225.html) (6.5 MB) and open it in a browser. GitHub shows only its source code. This repository holds this page and that file. The analysis code and the raw result tables are not here yet. The file has three views:
 
 1. **Start here**: the problem, the method, the results and the limits, in plain English.
 2. **Research map**: every direction tried, with its status, including the ones that were rejected or could not be tested.
