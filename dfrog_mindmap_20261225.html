@@ -1999,6 +1999,20 @@ print(auc(rpe, hazard), auc(ate, hazard), paired_delta_auc(rpe, ate, hazard))
 <li><b>Dự đoán ghi trước khi chạy chỉ đúng một phần:</b> đã đoán hai cách gần nhau khi trôi đều, nhưng thực tế RPE@effd hơn 0,04 và 0,105 trên tuyến quay lại.</li>
 <li><b>OpenVINS</b> có quá ít lượt nguy hiểm để nói gì (pillar forest 29, 25, 13; zigzag 0).</li></ul>
 <p>Nguồn: <code>rate_age_posthoc_20270101/result/tables.txt</code> (sha256 b3b9b617…), script ae50e320…. Chỉ có hai world, chưa có khoảng tin cậy. Kế hoạch 8 world đã được sửa theo kết quả này (H1c và H5, duyệt bằng thẻ ngày 1/1/2027).</p>
+<h2>Kiểm thêm lần ba: cuVSLAM, so tại cùng một khung hình (POST-HOC, 1/1/2027)</h2>
+<p>Hai phép kiểm trên cho thấy với cuVSLAM, chỉ biết tuổi đã xếp hạng gần bằng RPE@effd. Câu hỏi còn lại: khi tuổi bằng nhau, đo sai số ở đúng tuổi đó còn giúp gì không? Cách thử: trong cùng chuyến và cùng khung hình, so 6 bản đồ từ 6 lần chạy cuVSLAM. Tuổi tính từ ground truth ở đó giống hệt nhau (AUC đúng 0,5). Bản đồ không decay.</p>
+<table><thead><tr><th>Chuyến</th><th>Khung có cả hai loại</th><th>Cặp so</th><th>Đoạn bay tách rời</th><th>RPE@effd</th><th>Cửa sổ cố định tốt nhất</th><th>APE-posyaw</th></tr></thead><tbody>
+<tr><td>Pillar forest r1</td><td>8</td><td>49</td><td>1</td><td>0,776</td><td>0,449 (1 s)</td><td>0,694</td></tr>
+<tr><td>Pillar forest r2</td><td>5</td><td>28</td><td>3</td><td>0,679</td><td>0,393 (10 s)</td><td>0,571</td></tr>
+<tr><td>Pillar forest r3</td><td>22</td><td>159</td><td>3</td><td>0,830</td><td>0,535 (10 s)</td><td>0,748</td></tr>
+<tr><td>Zigzag r1</td><td>18</td><td>103</td><td>1</td><td>0,252</td><td>0,583 (1 s)</td><td>0,252</td></tr>
+<tr><td>Zigzag r2</td><td>9</td><td>65</td><td>2</td><td>0,462</td><td>0,662 (5 s)</td><td>0,477</td></tr>
+<tr><td>Zigzag r3</td><td>26</td><td>220</td><td>1</td><td>0,968</td><td>0,841 (20 s)</td><td>0,932</td></tr></tbody></table>
+<ul><li><b>Pillar forest:</b> khi tuổi bằng nhau, RPE@effd vẫn xếp hạng đúng hơn đoán mò ở cả 3 chuyến, và hơn mọi cửa sổ cố định. Đây là dấu hiệu rằng đo sai số ở đúng tuổi dữ liệu có thể có ích với lỗi của VIO.</li>
+<li><b>Zigzag:</b> ba chuyến trái ngược nhau, không kết luận được. Khi bỏ các lượt trong 10 giây sau ảnh gần đen, r2 và r3 còn quá ít khung để tính.</li>
+<li>"Tốc độ trôi × tuổi" ở đây cho đúng thứ tự của cửa sổ cố định cùng độ dài, vì tuổi không đổi. Nó không phải một phép so riêng.</li>
+<li><b>Giới hạn:</b> chỉ có 7 đoạn bay tách rời ở pillar forest và 4 ở zigzag, các chuyến cùng world gần như bản sao, chưa có khoảng tin cậy. Kết quả này cũng khác với sai số tiêm, nơi RPE@effd không hơn cửa sổ 10 giây ở cùng khung hình. Vì vậy đây là câu hỏi cho 8 world mới, chưa phải câu trả lời.</li></ul>
+<p>Nguồn: <code>sameframe_posthoc_20270101/all_rows.csv</code> (sha256 a9278589…), script 1ca91d6a…. Chạy một lần; các AUC cũ tái lập được trước khi đọc số mới.</p>
 <h2>Giới hạn</h2>
 <ul><li>Chưa thử các cú dịch từ 0,05 đến 0,60 m, hướng khác, hay lệch góc, nên chưa biết cách chấm bắt đầu báo từ mức nào.</li>
 <li>Cách chấm chỉ nhìn phạm vi 1 m quanh đường bay. Cột cách 1,85 m bị xóa thì nó im; đó là thiết kế, không phải lỗi, nhưng phải nói rõ khi dùng.</li>
