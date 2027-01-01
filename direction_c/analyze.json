@@ -1,0 +1,488 @@
+{
+ "prereg": "PREREG_DIRC_20261127.md",
+ "ODE": "not computed here (PREREG \u00a75.8: separate addendum unless validated)",
+ "problems_D205": [],
+ "lofo_lag_D205": {
+  "gb_gbpf_OB_r1": 5.0,
+  "gb_gbpf_OB_r2": 5.0,
+  "gb_gbpf_OB_r3": 5.0,
+  "gb_gbpf_OW_r1": 5.0,
+  "gb_gbpf_OW_r2": 5.0,
+  "gb_gbpf_OW_r3": 5.0,
+  "gb_gbzz_OB_r1": 5.0,
+  "gb_gbzz_OB_r2": 5.0,
+  "gb_gbzz_OB_r3": 5.0,
+  "gb_gbzz_OW_r1": 5.0,
+  "gb_gbzz_OW_r2": 5.0,
+  "gb_gbzz_OW_r3": 5.0
+ },
+ "lowo_lag_D205": {
+  "gbpf": 5.0,
+  "gbzz": 5.0
+ },
+ "problems_nodecay": [],
+ "lofo_lag_nodecay": {
+  "gb_gbpf_OB_r1": 5.0,
+  "gb_gbpf_OB_r2": 5.0,
+  "gb_gbpf_OB_r3": 5.0,
+  "gb_gbpf_OW_r1": 5.0,
+  "gb_gbpf_OW_r2": 5.0,
+  "gb_gbpf_OW_r3": 5.0,
+  "gb_gbzz_OB_r1": 5.0,
+  "gb_gbzz_OB_r2": 5.0,
+  "gb_gbzz_OB_r3": 5.0,
+  "gb_gbzz_OW_r1": 5.0,
+  "gb_gbzz_OW_r2": 5.0,
+  "gb_gbzz_OW_r3": 5.0
+ },
+ "lowo_lag_nodecay": {
+  "gbpf": 5.0,
+  "gbzz": 5.0
+ },
+ "descriptive_D205": {
+  "n_rows": 6944,
+  "n_hazard": 988,
+  "n_runs": 96,
+  "pooled_auc": {
+   "rpe_effd": 0.9371169616322669,
+   "ape_posyaw": 0.6704355714372906,
+   "ape_se3": 0.6676143877281142,
+   "ape_t": 0.6949732416941512,
+   "rpe_lag_0.5": 0.8742932313347817,
+   "rpe_lag_1": 0.8815470841501646,
+   "rpe_lag_2": 0.8930197120312793,
+   "rpe_lag_5": 0.9224531687163354,
+   "rpe_lag_10": 0.9149275014070797,
+   "rpe_lag_20": 0.8554065848611817,
+   "rpe_lofo": 0.9224531687163354,
+   "rpe_lowo": 0.9224531687163354,
+   "disp_effd": 0.9385274400937509,
+   "rpe1s_legacy": 0.7110820103158656
+  },
+  "within_flight_auc_mean": {
+   "rpe_effd": 0.938242877754241,
+   "ape_posyaw": 0.6921368763930217,
+   "ape_se3": 0.6906809976212084,
+   "ape_t": 0.697516203482026,
+   "rpe_lag_0.5": 0.8774672133585958,
+   "rpe_lag_1": 0.8842061800908193,
+   "rpe_lag_2": 0.8960083442299118,
+   "rpe_lag_5": 0.9284440592936267,
+   "rpe_lag_10": 0.9167958110120917,
+   "rpe_lag_20": 0.8499342291818349,
+   "rpe_lofo": 0.9284440592936267,
+   "rpe_lowo": 0.9284440592936267,
+   "disp_effd": 0.9378272513680236,
+   "rpe1s_legacy": 0.7278469842807396
+  },
+  "nan_share": {
+   "rpe_effd": 0.0,
+   "ape_posyaw": 0.055299539170506916,
+   "ape_se3": 0.055299539170506916,
+   "ape_t": 0.0,
+   "rpe_lag_0.5": 0.0,
+   "rpe_lag_1": 0.0,
+   "rpe_lag_2": 0.0,
+   "rpe_lag_5": 0.0,
+   "rpe_lag_10": 0.0,
+   "rpe_lag_20": 0.0,
+   "rpe_lofo": 0.0,
+   "rpe_lowo": 0.0,
+   "disp_effd": 0.0,
+   "rpe1s_legacy": 0.0
+  },
+  "ate_run_posyaw_median": 1.0840818272465165,
+  "ate_run_se3_median": 1.0831994474478754
+ },
+ "descriptive_nodecay": {
+  "n_rows": 6944,
+  "n_hazard": 1602,
+  "n_runs": 96,
+  "pooled_auc": {
+   "rpe_effd": 0.901230491088685,
+   "ape_posyaw": 0.7175942083287379,
+   "ape_se3": 0.7170367164078383,
+   "ape_t": 0.6973945311714905,
+   "rpe_lag_0.5": 0.7838039169495638,
+   "rpe_lag_1": 0.7886441321242494,
+   "rpe_lag_2": 0.7992058550922168,
+   "rpe_lag_5": 0.8176899219479955,
+   "rpe_lag_10": 0.8042934445010005,
+   "rpe_lag_20": 0.7652493887507706,
+   "rpe_lofo": 0.8176899219479955,
+   "rpe_lowo": 0.8176899219479955,
+   "disp_effd": 0.9120260919638546,
+   "rpe1s_legacy": 0.7609014097410061
+  },
+  "within_flight_auc_mean": {
+   "rpe_effd": 0.908524892830961,
+   "ape_posyaw": 0.7048059935267732,
+   "ape_se3": 0.7053148980837247,
+   "ape_t": 0.6879823899191454,
+   "rpe_lag_0.5": 0.8166023552792594,
+   "rpe_lag_1": 0.8229686972569857,
+   "rpe_lag_2": 0.8370404835977857,
+   "rpe_lag_5": 0.8644816780075041,
+   "rpe_lag_10": 0.8463159945884903,
+   "rpe_lag_20": 0.7913766836672688,
+   "rpe_lofo": 0.8644816780075041,
+   "rpe_lowo": 0.8644816780075041,
+   "disp_effd": 0.9160263433297328,
+   "rpe1s_legacy": 0.7717917002049625
+  },
+  "nan_share": {
+   "rpe_effd": 0.0,
+   "ape_posyaw": 0.055299539170506916,
+   "ape_se3": 0.055299539170506916,
+   "ape_t": 0.0,
+   "rpe_lag_0.5": 0.0,
+   "rpe_lag_1": 0.0,
+   "rpe_lag_2": 0.0,
+   "rpe_lag_5": 0.0,
+   "rpe_lag_10": 0.0,
+   "rpe_lag_20": 0.0,
+   "rpe_lofo": 0.0,
+   "rpe_lowo": 0.0,
+   "disp_effd": 0.0,
+   "rpe1s_legacy": 0.0
+  },
+  "ate_run_posyaw_median": 1.0840818272465165,
+  "ate_run_se3_median": 1.0831994474478754
+ },
+ "primary": {
+  "per_flight_dAUC": {
+   "gb_gbpf_OB_r1": 0.321202,
+   "gb_gbpf_OB_r2": 0.322857,
+   "gb_gbpf_OB_r3": 0.287324,
+   "gb_gbpf_OW_r1": 0.206765,
+   "gb_gbpf_OW_r2": 0.189858,
+   "gb_gbpf_OW_r3": 0.205923,
+   "gb_gbzz_OB_r1": 0.289468,
+   "gb_gbzz_OB_r2": 0.278407,
+   "gb_gbzz_OB_r3": 0.277716,
+   "gb_gbzz_OW_r1": 0.171945,
+   "gb_gbzz_OW_r2": 0.172455,
+   "gb_gbzz_OW_r3": 0.182933
+  },
+  "n_eligible_flights": 12,
+  "mean_flight_dAUC": 0.242237721532785,
+  "ci95": [
+   0.21151826006505506,
+   0.2729878752602274
+  ],
+  "sign_flip_p_two_sided": 0.00048828125,
+  "pooled_dAUC": 0.26299005147193455,
+  "pooled_ci95": [
+   0.23529012000628236,
+   0.29019466088644186
+  ],
+  "n_rows_paired": 6560,
+  "verdict": "superior"
+ },
+ "primary_per_world": {
+  "gbpf": {
+   "per_flight_dAUC": {
+    "gb_gbpf_OB_r1": 0.321202,
+    "gb_gbpf_OB_r2": 0.322857,
+    "gb_gbpf_OB_r3": 0.287324,
+    "gb_gbpf_OW_r1": 0.206765,
+    "gb_gbpf_OW_r2": 0.189858,
+    "gb_gbpf_OW_r3": 0.205923
+   },
+   "n_eligible_flights": 6,
+   "mean_flight_dAUC": 0.2556547689800994,
+   "ci95": [
+    0.22382106287804324,
+    0.2848803470762755
+   ],
+   "sign_flip_p_two_sided": 0.03125,
+   "pooled_dAUC": 0.27813881106084326,
+   "pooled_ci95": [
+    0.24587680730156472,
+    0.3096791239464565
+   ],
+   "n_rows_paired": 3528
+  },
+  "gbzz": {
+   "per_flight_dAUC": {
+    "gb_gbzz_OB_r1": 0.289468,
+    "gb_gbzz_OB_r2": 0.278407,
+    "gb_gbzz_OB_r3": 0.277716,
+    "gb_gbzz_OW_r1": 0.171945,
+    "gb_gbzz_OW_r2": 0.172455,
+    "gb_gbzz_OW_r3": 0.182933
+   },
+   "n_eligible_flights": 6,
+   "mean_flight_dAUC": 0.22882067408547058,
+   "ci95": [
+    0.17931070909262634,
+    0.27476748462011
+   ],
+   "sign_flip_p_two_sided": 0.03125,
+   "pooled_dAUC": 0.24807768933855423,
+   "pooled_ci95": [
+    0.20365219508986032,
+    0.28980137483671775
+   ],
+   "n_rows_paired": 3032
+  }
+ },
+ "secondary": {
+  "rpe_effd_vs_rpe_lofo_D205": {
+   "per_flight_dAUC": {
+    "gb_gbpf_OB_r1": 0.02621,
+    "gb_gbpf_OB_r2": 0.037252,
+    "gb_gbpf_OB_r3": 0.00746,
+    "gb_gbpf_OW_r1": 0.028696,
+    "gb_gbpf_OW_r2": -0.001964,
+    "gb_gbpf_OW_r3": 0.007111,
+    "gb_gbzz_OB_r1": 0.035311,
+    "gb_gbzz_OB_r2": 0.04276,
+    "gb_gbzz_OB_r3": 0.042124,
+    "gb_gbzz_OW_r1": -0.028571,
+    "gb_gbzz_OW_r2": -0.035027,
+    "gb_gbzz_OW_r3": -0.043777
+   },
+   "n_eligible_flights": 12,
+   "mean_flight_dAUC": 0.009798818460614237,
+   "ci95": [
+    -0.007694818091854043,
+    0.02776156299521847
+   ],
+   "sign_flip_p_two_sided": 0.287109375,
+   "pooled_dAUC": 0.01466379291593145,
+   "pooled_ci95": [
+    -0.001458116661101335,
+    0.03167377294016443
+   ],
+   "n_rows_paired": 6944,
+   "verdict": "equivalent",
+   "holm_p": 0.57421875
+  },
+  "rpe_effd_vs_disp_effd_D205": {
+   "per_flight_dAUC": {
+    "gb_gbpf_OB_r1": 0.001627,
+    "gb_gbpf_OB_r2": 0.001971,
+    "gb_gbpf_OB_r3": -0.001908,
+    "gb_gbpf_OW_r1": 0.000672,
+    "gb_gbpf_OW_r2": 0.002758,
+    "gb_gbpf_OW_r3": -0.007392,
+    "gb_gbzz_OB_r1": -0.003811,
+    "gb_gbzz_OB_r2": -0.003481,
+    "gb_gbzz_OB_r3": -0.003202,
+    "gb_gbzz_OW_r1": 0.00584,
+    "gb_gbzz_OW_r2": 0.005082,
+    "gb_gbzz_OW_r3": 0.006832
+   },
+   "n_eligible_flights": 12,
+   "mean_flight_dAUC": 0.00041562638621734743,
+   "ci95": [
+    -0.0034894968373626405,
+    0.004344280588155943
+   ],
+   "sign_flip_p_two_sided": 0.744140625,
+   "pooled_dAUC": -0.0014104784614840105,
+   "pooled_ci95": [
+    -0.004079901188695889,
+    0.0009998836464705947
+   ],
+   "n_rows_paired": 6944,
+   "verdict": "equivalent",
+   "holm_p": 0.744140625
+  },
+  "rpe_effd_vs_ape_se3_D205": {
+   "per_flight_dAUC": {
+    "gb_gbpf_OB_r1": 0.326821,
+    "gb_gbpf_OB_r2": 0.327798,
+    "gb_gbpf_OB_r3": 0.290384,
+    "gb_gbpf_OW_r1": 0.208186,
+    "gb_gbpf_OW_r2": 0.2038,
+    "gb_gbpf_OW_r3": 0.196767,
+    "gb_gbzz_OB_r1": 0.289837,
+    "gb_gbzz_OB_r2": 0.278389,
+    "gb_gbzz_OB_r3": 0.278925,
+    "gb_gbzz_OW_r1": 0.168211,
+    "gb_gbzz_OW_r2": 0.16485,
+    "gb_gbzz_OW_r3": 0.190354
+   },
+   "n_eligible_flights": 12,
+   "mean_flight_dAUC": 0.2436936003045981,
+   "ci95": [
+    0.21289337248519083,
+    0.27510928967066894
+   ],
+   "sign_flip_p_two_sided": 0.00048828125,
+   "pooled_dAUC": 0.26581123518111094,
+   "pooled_ci95": [
+    0.23912776098831212,
+    0.29283445016057397
+   ],
+   "n_rows_paired": 6560,
+   "verdict": "superior",
+   "holm_p": 0.001953125
+  },
+  "rpe_effd_vs_ape_posyaw_nodecay": {
+   "per_flight_dAUC": {
+    "gb_gbpf_OB_r1": 0.220553,
+    "gb_gbpf_OB_r2": 0.212493,
+    "gb_gbpf_OB_r3": 0.198031,
+    "gb_gbpf_OW_r1": 0.198704,
+    "gb_gbpf_OW_r2": 0.219003,
+    "gb_gbpf_OW_r3": 0.160147,
+    "gb_gbzz_OB_r1": 0.222145,
+    "gb_gbzz_OB_r2": 0.202555,
+    "gb_gbzz_OB_r3": 0.212025,
+    "gb_gbzz_OW_r1": 0.172011,
+    "gb_gbzz_OW_r2": 0.171018,
+    "gb_gbzz_OW_r3": 0.182858
+   },
+   "n_eligible_flights": 12,
+   "mean_flight_dAUC": 0.19762872095305847,
+   "ci95": [
+    0.17082065653705375,
+    0.22569691011710513
+   ],
+   "sign_flip_p_two_sided": 0.00048828125,
+   "pooled_dAUC": 0.17667848126509877,
+   "pooled_ci95": [
+    0.1565826570656612,
+    0.196837492773166
+   ],
+   "n_rows_paired": 6560,
+   "verdict": "superior",
+   "holm_p": 0.001953125
+  }
+ },
+ "claim_sentence": "On held-out Gate B flights with the stage-4 envelope outcome (O-env-LHS15, D205), RPE at the effective observation age ranked hazardous map-corruption evaluations better than posyaw-aligned ATE, at the flight level.",
+ "problems_specs23": [],
+ "desc_all23_D205_primary": {
+  "per_flight_dAUC": {
+   "gb_gbpf_OB_r1": 0.19572,
+   "gb_gbpf_OB_r2": 0.223241,
+   "gb_gbpf_OB_r3": 0.184378,
+   "gb_gbpf_OW_r1": 0.086306,
+   "gb_gbpf_OW_r2": 0.10798,
+   "gb_gbpf_OW_r3": 0.085026,
+   "gb_gbzz_OB_r1": 0.151678,
+   "gb_gbzz_OB_r2": 0.138747,
+   "gb_gbzz_OB_r3": 0.163737,
+   "gb_gbzz_OW_r1": 0.058599,
+   "gb_gbzz_OW_r2": 0.061819,
+   "gb_gbzz_OW_r3": 0.083247
+  },
+  "n_eligible_flights": 12,
+  "mean_flight_dAUC": 0.12837318797124883,
+  "ci95": [
+   0.10331110244175941,
+   0.15187338095520536
+  ],
+  "sign_flip_p_two_sided": 0.00048828125,
+  "pooled_dAUC": 0.15157137793938236,
+  "pooled_ci95": [
+   0.12895306294255493,
+   0.1725203206023535
+  ],
+  "n_rows_paired": 18860
+ },
+ "desc_unused8_primary": {
+  "per_flight_dAUC": {
+   "gb_gbpf_OB_r2": 0.322857,
+   "gb_gbpf_OB_r3": 0.287324,
+   "gb_gbpf_OW_r1": 0.206765,
+   "gb_gbpf_OW_r2": 0.189858,
+   "gb_gbzz_OB_r2": 0.278407,
+   "gb_gbzz_OB_r3": 0.277716,
+   "gb_gbzz_OW_r2": 0.172455,
+   "gb_gbzz_OW_r3": 0.182933
+  },
+  "n_eligible_flights": 8,
+  "mean_flight_dAUC": 0.23978939101030344,
+  "ci95": [
+   0.20450391972457815,
+   0.2770332855444473
+  ],
+  "sign_flip_p_two_sided": 0.0078125,
+  "pooled_dAUC": 0.258445792328429,
+  "pooled_ci95": [
+   0.22631538897261017,
+   0.29252539989766385
+  ],
+  "n_rows_paired": 4392
+ },
+ "desc_primary_vs_run_ATE_posyaw": {
+  "per_flight_dAUC": {
+   "gb_gbpf_OB_r1": 0.2637,
+   "gb_gbpf_OB_r2": 0.270153,
+   "gb_gbpf_OB_r3": 0.241109,
+   "gb_gbpf_OW_r1": 0.406496,
+   "gb_gbpf_OW_r2": 0.338751,
+   "gb_gbpf_OW_r3": 0.415977,
+   "gb_gbzz_OB_r1": 0.224095,
+   "gb_gbzz_OB_r2": 0.226615,
+   "gb_gbzz_OB_r3": 0.222656,
+   "gb_gbzz_OW_r1": 0.21165,
+   "gb_gbzz_OW_r2": 0.248306,
+   "gb_gbzz_OW_r3": 0.197879
+  },
+  "n_eligible_flights": 12,
+  "mean_flight_dAUC": 0.272282274730125,
+  "ci95": [
+   0.24335325164194951,
+   0.30396457591999654
+  ],
+  "sign_flip_p_two_sided": 0.00048828125,
+  "pooled_dAUC": 0.3567213037307325,
+  "pooled_ci95": [
+   0.32373957300730444,
+   0.3862832388426675
+  ],
+  "n_rows_paired": 6944
+ },
+ "real_corrected": {
+  "D205": {
+   "n_rows": 868,
+   "n_hazard": 23,
+   "problems": [],
+   "pooled_auc": {
+    "rpe_effd": 0.7873938770259841,
+    "ape_posyaw": 0.6928154492389941,
+    "ape_se3": 0.7158911134144346,
+    "ape_t": 0.7392333419089272,
+    "rpe_lag_0.5": 0.5999485464368407,
+    "rpe_lag_1": 0.6099819912528943,
+    "rpe_lag_2": 0.6806791870337021,
+    "rpe_lag_5": 0.7958322613841009,
+    "rpe_lag_10": 0.7514278363776692,
+    "rpe_lag_20": 0.6848983792127605,
+    "disp_effd": 0.936094674556213,
+    "rpe1s_legacy": 0.5769488037046565
+   }
+  },
+  "nodecay": {
+   "n_rows": 868,
+   "n_hazard": 116,
+   "problems": [],
+   "pooled_auc": {
+    "rpe_effd": 0.876639306676449,
+    "ape_posyaw": 0.8146184365203761,
+    "ape_se3": 0.8311006073667712,
+    "ape_t": 0.8353700476889215,
+    "rpe_lag_0.5": 0.6092947542186353,
+    "rpe_lag_1": 0.6177205612619222,
+    "rpe_lag_2": 0.6627842993396919,
+    "rpe_lag_5": 0.7172138664710198,
+    "rpe_lag_10": 0.6844277329420396,
+    "rpe_lag_20": 0.7164343360234776,
+    "disp_effd": 0.9126008804108584,
+    "rpe1s_legacy": 0.6917644900953779
+   }
+  },
+  "C_geom": {
+   "n_rows": 868,
+   "n_hazard": 0,
+   "ape_t_max": 7.377764055609925e-15,
+   "problems": [],
+   "pass": true
+  }
+ }
+}

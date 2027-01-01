@@ -140,7 +140,7 @@
 <section id="startview"><div class="page">
 <h2>What does this project ask?</h2>
 <p class="lead">A drone flying indoors has no GPS. It estimates its own position from a camera and motion sensors, then builds an obstacle map from that estimate. If the estimate is wrong, the map can be wrong too.</p>
-<p>Position estimates are usually scored by one number: how far the drone drifted from the true path. This project checks whether that number tells us if the map is dangerous, and tests a measure based on how long the map remembers.</p>
+<p>Position estimates are usually scored by one number: how far the drone drifted from the true path. This project checks whether that number tells us if the map is dangerous, and looks for the simplest measure that does.</p>
 <table class="gl"><tr><td>Drone and world</td><td>Simulated drone (PX4) in simulated rooms (Gazebo). No real flights.</td></tr>
 <tr><td>Map</td><td>One mapping program, nvblox, which stores distances to obstacles in 5 cm cells.</td></tr>
 <tr><td>Position error</td><td>Mostly artificial error added to the true path. Error from real positioning software (VIO) is being tested now.</td></tr>
@@ -204,7 +204,8 @@
 <li><b>0.30 m</b> is the safety margin of the path planner used in the project. <b>1 %</b> is a choice made in advance, not derived from theory. The main result holds at all 16 combinations of limits tried.</li></ul></details>
 
 <h2 id="research-question">Research questions</h2>
-<p class="lead">When does positioning error make an obstacle map dangerous, and which error measure tells us so?</p>
+<p class="lead">What is the simplest error measure that is enough to tell whether an obstacle map is dangerous, and how does the answer depend on how long the map remembers, the route, and the type of error?</p>
+<p>A measure counts as enough in one setting when no more complex measure tested there has shown a clear gain over it. That means no benefit was shown, not that the two are proven equal. So far, with artificial error and the standard map setting, absolute error was not enough, and RPE@effd, the measure matched to the map's memory, showed no detectable advantage over relative error over a fixed 5-second window.</p>
 <p>Click a question to see the answer so far and the evidence.</p>
 <details class="note"><summary>Hypotheses being tested now, and what would count against each</summary>
 <p>Fixed on 1 January 2027 before the first new flight. The unit is the world (8 new worlds, one out-and-back and one one-way flight each). Within a world, the recorded flight, the depth images and the map settings stay the same and only the error changes. The outcome is AUC, a score from 0 to 1 for separating dangerous from safe map checks.</p>
@@ -280,7 +281,8 @@
 <details><summary>Is the answer obvious?</summary><p>No. It came from the S2 data, so S2 cannot also be used to confirm it.</p></details></details>
 <details class="note"><summary>Scope and history of these questions</summary>
 <p>This is studied at map level only, in simulated flights (Gazebo), with one mapping program (nvblox). Most of the firm evidence so far comes from artificial error added to the true path. For the error that the positioning software (VIO) produces itself, every question below is still open.</p>
-<p>These four questions were adopted on 25 December 2026. They replace the earlier three. The change was made after the S2 pilot was read and before any S2b result was read. Earlier results keep the labels they had (confirmatory or exploratory).</p></details>
+<p>These four questions were adopted on 25 December 2026. They replace the earlier three. The change was made after the S2 pilot was read and before any S2b result was read. Earlier results keep the labels they had (confirmatory or exploratory).</p>
+<p>The main question was reworded on 1 January 2027. Before, it read: "When does positioning error make an obstacle map dangerous, and which error measure tells us so?" The change came after the plan of the new experiment was fixed and its first flights were flown, and before any of its maps was built or scored. The four questions, the hypotheses and their pass rules did not change.</p></details>
 
 <h2>The story in 9 steps</h2>
 <p>Click a step to open that point on the research map.</p>
@@ -2111,7 +2113,7 @@ Vì vậy CID-SIMS chỉ dùng cho sai số tiêm vào ground truth. Trước nu
 <table><tr><th>Nhận xét</th><th>Đánh giá</th><th>Việc đã làm hoặc cần làm</th></tr>
 <tr><td>Không có câu hỏi, giả thuyết, số liệu</td><td>Không đúng với trang HTML, nhưng README không cho thấy đủ</td><td>README và trang mở đầu giờ có câu hỏi, giả thuyết, điều kiện bác bỏ và số liệu chính</td></tr>
 <tr><td>"Sai số lớn thì bản đồ hỏng hơn" là hiển nhiên</td><td>Câu đó không phải câu hỏi của đề tài, và dữ liệu cho thấy nó không đúng trong nhiều trường hợp</td><td>Phân tích mới ngay bên dưới</td></tr>
-<tr><td>Không kiểm được vì không có code và log</td><td>Đúng</td><td>Chờ quyết định có công khai bảng kết quả và chương trình phân tích không</td></tr>
+<tr><td>Không kiểm được vì không có code và log</td><td>Đúng</td><td>Đã công khai tối 1/1/2027 cho Hướng C: bảng số, chương trình phân tích, kế hoạch đã khóa, và chương trình tính lại kết quả từ bảng (<a href="https://github.com/hoaitruan/Beyond_Trajectory_Error_Evaluating_Visual__Inertial_Odometry_by_Its_Effect_on_UAV_Obstacle_Maps/tree/main/direction_c">thư mục direction_c</a>). Ảnh, bag và bản đồ gốc chưa công khai vì quá lớn</td></tr>
 <tr><td>Chưa tách voxel, nhiễu độ sâu, hiệu chuẩn</td><td>Đúng. Đây là lỗ hổng thật</td><td>Thiết kế ở dưới, chờ duyệt</td></tr>
 <tr><td>Chưa có bằng chứng về va chạm</td><td>Đúng, và đề tài đã ghi rõ là không kết luận</td><td>Đề xuất một phép nối đơn giản hơn ở dưới</td></tr>
 <tr><td>Rò rỉ ground truth, phản hồi từ planner</td><td>Đã được loại bằng thiết kế</td><td>Giải thích trong bảng nguồn nhiễu</td></tr></table>
@@ -2144,7 +2146,7 @@ Vì vậy CID-SIMS chỉ dùng cho sai số tiêm vào ground truth. Trước nu
 <p>Chưa được duyệt, chưa chạy. Tất cả là thăm dò, trên chuyến cũ, không thay đổi Capstone 2. Chạy sau để không tranh máy.</p>
 <table><tr><th>Việc</th><th>Trả lời câu gì</th><th>Khối lượng</th></tr>
 <tr><td><b>A. Ba nguồn nhiễu còn thiếu.</b> 4 chuyến (mỗi world và tuyến một chuyến). Voxel 10 cm: 16 chuẩn, 4 null, 8 tiêm. Nhiễu độ sâu tăng theo bình phương khoảng cách: 4 null, 8 tiêm. Lệch timestamp 20 và 50 ms: 2 bản</td><td>RPE@effd còn hơn APE khi đổi voxel hoặc thêm nhiễu không? Nhiễu một mình có gây báo nhầm không? Phản bác nếu dấu đổi ở bất kỳ trường hợp nào trong 4</td><td>42 × 4 = 168 bản đồ, khoảng 9 đến 19 giờ máy</td></tr>
-<tr><td><b>B. Nối bản đồ với đường bay, không dùng Fast-Planner.</b> Tìm đường ngắn nhất bằng A* trên bản đồ hỏng, rồi đo khoảng cách thật của đường đó tới vật cản</td><td>Bản đồ bị coi là nguy hiểm có cho ra đường bay quá gần vật cản nhiều hơn bản đồ an toàn không? Nếu không, nhãn nguy hiểm ít ý nghĩa với planner</td><td>Không cần bay hay dựng bản đồ mới nếu file cũ còn đủ ESDF; phải kiểm việc này trước</td></tr>
+<tr><td><b>B. Nối bản đồ với đường bay, không dùng Fast-Planner.</b> Tìm đường ngắn nhất bằng A* trên bản đồ hỏng, rồi đo khoảng cách thật của đường đó tới vật cản</td><td>Bản đồ bị coi là nguy hiểm có cho ra đường bay quá gần vật cản nhiều hơn bản đồ an toàn không? Nếu không, nhãn nguy hiểm ít ý nghĩa với planner</td><td>Không cần bay mới. Đã kiểm tối 1/1/2027: file cũ chỉ giữ các ô gần đường bay, không đủ cho A*, nên phải dựng lại khoảng 36 bản đồ</td></tr>
 <tr><td><b>C. Thời gian tính.</b> Đo thời gian tính RPE@effd mỗi lượt và dung lượng dữ liệu cần giữ</td><td>Công cụ này tốn bao nhiêu</td><td>Dưới một giờ</td></tr></table>
 <p>Vì sao B khác lần trước: cầu nối dùng Fast-Planner trượt phép kiểm một phần vì bộ tối ưu dừng theo giờ thực, nên kết quả đổi theo tải máy. A* luôn cho cùng một đường với cùng một bản đồ. B là việc đáng làm nhất, vì nó trả lời thẳng câu "bản đồ nguy hiểm thì sao".</p>
 <p>Với 4 trường hợp, p nhỏ nhất có thể là 0,125, nên A và B chỉ mô tả, không xác nhận.</p>
@@ -2160,7 +2162,7 @@ Vì vậy CID-SIMS chỉ dùng cho sai số tiêm vào ground truth. Trước nu
 <tr><td>Nhiều môi trường</td><td>8 world đang bay; sau đó dataset công khai</td></tr></table>
 </template>
 
-<footer>Numbers are copied from the project log and report and were not rechecked against the raw result files. Plain-language text: 25 December 2026, revised 1 January 2027.</footer>
+<footer>Numbers are copied from the project log and report and were not rechecked against the raw result files. The main experiment can be recomputed from the <a href="https://github.com/hoaitruan/Beyond_Trajectory_Error_Evaluating_Visual__Inertial_Odometry_by_Its_Effect_on_UAV_Obstacle_Maps/tree/main/direction_c">published tables</a>. Plain-language text: 25 December 2026, revised 1 January 2027.</footer>
 
 <script>
 const S={ok:["--ok","--okbg","SUPPORTED / PASSED","ĐÚNG / ĐẠT"],bad:["--bad","--badbg","REJECTED","SAI / KHÔNG ĐẠT"],gate:["--gate","--gatebg","CHECK FAILED"],weak:["--weak","--weakbg","INCONCLUSIVE"],stop:["--stop","--stopbg","SET ASIDE","ĐÃ DỪNG"],run:["--run","--runbg","OPEN / IN PROGRESS","ĐANG LÀM / CÒN MỞ"],todo:["--todo","--todobg","NOT DONE YET","CHƯA LÀM"],root:["--root","#ffffff",""],info:["--stop","#ffffff","","GHI CHÚ"]};

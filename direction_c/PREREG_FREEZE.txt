@@ -1,0 +1,9 @@
+DIRC PRE-REGISTRATION FREEZE. Frozen 2026-11-27T01:59:31+07:00, before any new replay and before any predictor is computed on flight data.
+Kernel 7.0.0-43-generic; NVIDIA .
+Any later change to a file below is a deviation (DEVIATIONS.md, written before acting).
+
+b962a071a4058f0b99d5159f2dcce1548bc4b40891a5c42c76fe8c86260ecf45  PREREG_DIRC_20261127.md
+660158a1ea69cf69d5855bfe71742ec95daf564577c53bb7afee114e9059d153  research/dfrog/rq2_map_corruption/analysis/DIRC_analyze_20261127.py
+acee5db2dfe679bf094089564f5c445e869813235301f2aa995d27139909f187  research/dfrog/rq2_map_corruption/analysis/DIRC_runs_20261127.py
+
+Self-test before freeze: logs/rq2_map_corruption/gate_b/DIRC_20261127/phase2_selftest_20261127_r2/selftest.json ALL_PASS true (16/16).

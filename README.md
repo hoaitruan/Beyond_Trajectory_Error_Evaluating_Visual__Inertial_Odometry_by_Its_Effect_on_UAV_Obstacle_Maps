@@ -1,10 +1,12 @@
 # Beyond Trajectory Error: Evaluating Visual–Inertial Odometry by Its Effect on UAV Obstacle Maps
 
-A drone without GPS estimates its position from a camera and motion sensors (visual–inertial odometry, VIO) and builds an obstacle map from that estimate. If the estimate is wrong, the map can show free space where there is an obstacle. This project asks when positioning error makes an obstacle map dangerous, and which error measure tells us so.
+A drone without GPS estimates its position from a camera and motion sensors (visual–inertial odometry, VIO) and builds an obstacle map from that estimate. If the estimate is wrong, the map can show free space where there is an obstacle. This project looks for the simplest error measure that is enough to tell whether the map is dangerous.
 
 ## Research questions
 
-**Main question:** when does positioning error make an obstacle map dangerous, and which error measure tells us so?
+**Main question:** what is the simplest error measure that is enough to tell whether an obstacle map is dangerous, and how does the answer depend on how long the map remembers, the route, and the type of error?
+
+A measure counts as enough in one setting when no more complex measure tested there has shown a clear gain over it. That means no benefit was shown, not that the two are proven equal. The question was reworded on 1 January 2027, after the plan of the new experiment was fixed and its first flights were flown, and before any of its maps was built or scored. The hypotheses and their pass rules did not change.
 
 | | Question | Answer so far |
 |---|---|---|
@@ -89,11 +91,34 @@ AUC scores one measure from 0 to 1 for separating dangerous maps from safe ones 
 
 ## How to read it
 
-Download [`dfrog_mindmap_20261225.html`](dfrog_mindmap_20261225.html) (6.5 MB) and open it in a browser. GitHub shows only its source code. This repository holds this page and that file. The analysis code and the raw result tables are not here yet. The file has three views:
+Download [`dfrog_mindmap_20261225.html`](dfrog_mindmap_20261225.html) (6.5 MB) and open it in a browser. GitHub shows only its source code. The file has three views:
 
 1. **Start here**: the problem, the method, the results and the limits, in plain English.
 2. **Research map**: every direction tried, with its status, including the ones that were rejected or could not be tested.
 3. **Research archive**: the full log, plans and references, for checking details. Mostly in Vietnamese.
+
+## Check the main result yourself
+
+The folder [`direction_c`](direction_c) holds the plan, the analysis program and the result tables of the main experiment. With Python, numpy and pandas:
+
+```
+python3 direction_c/recompute.py
+```
+
+It takes about a minute. It recomputes the primary and the four secondary comparisons of the plan from the tables, checks them against the stored results, and ends with an error if any value differs. `--fault` removes one dangerous label first, and the check must then fail.
+
+| File | What it is |
+|---|---|
+| `PREREG_DIRC_20261127.md`, `PREREG_FREEZE.txt`, `DEVIATIONS.md` | The plan written before the analysis, its checksums, and the list of deviations (none) |
+| `DIRC_analyze_20261127.py` | The frozen analysis program, unchanged. Its full run also needs the flight recordings, which are not here |
+| `recompute.py` | Written on 1 January 2027. Runs the frozen program's statistics on the tables |
+| `rows_gate_D205.csv`, `rows_gate_nodecay.csv` | One row per map check, with standard forgetting and without |
+| `rows_real_corrected_D205.csv` | The same for cuVSLAM's own error, descriptive only (23 dangerous checks) |
+| `analyze.json`, `REPORT_CONFIRMATORY.md` | The stored results and the original report |
+
+Main columns: `hz` is the dangerous label, `oenv_share` the share of counted cells over the 0.30 m limit, `rpe_effd` is RPE@effd, `ape_posyaw` the aligned absolute error, `rpe_lag_5` the relative error over 5 seconds (all errors in metres). In the names, `gbpf` is the pillar forest, `gbzz` the zigzag corridor, `OB` out-and-back and `OW` one-way.
+
+Two things to know when reading the original files. `REPORT_CONFIRMATORY.md` names the simulator as Isaac Sim; that is a mistake, all flights were made in Gazebo Harmonic, and no number depends on it. It also links to a figure and an exploratory report that are not included. The step from flight recordings to these tables cannot be repeated from this repository, because the recordings and maps are too large to publish here.
 
 ## Limits
 
