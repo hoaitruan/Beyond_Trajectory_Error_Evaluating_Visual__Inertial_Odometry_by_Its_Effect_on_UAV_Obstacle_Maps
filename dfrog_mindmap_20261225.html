@@ -1898,6 +1898,16 @@ print(auc(rpe, hazard), auc(ate, hazard), paired_delta_auc(rpe, ate, hazard))
 <ul><li>Cả hai quay từ robot mặt đất, không phải drone. Camera CID-SIMS chỉ cao 0,12 đến 0,26 m, nên vùng chấm điểm phải định nghĩa lại cho robot mặt đất.</li>
 <li>Việc đầu tiên, trong tháng 1: đọc giấy phép, xem dung lượng, tải một chuỗi, kiểm tra hiệu chuẩn và ground truth. Không đạt thì chuyển sang OpenLORIS-Scene.</li>
 <li><em>Ghi thêm 31/12:</em> OpenLORIS-Scene có giấy phép CC BY-ND 4.0 (được dùng, không được phát tán dữ liệu đã biến đổi), tải tự do trên Hugging Face, 88 GB nén và khoảng 284 GB khi giải nén. Nó chỉ có 5 khu, nên phép thử đổi dấu hai phía không thể xuống dưới p = 0,0625. Trang của CID-SIMS chỉ ghi "All rights reserved"; giấy phép và dung lượng vẫn chưa đọc được.</li>
+<li><em>Ghi thêm 1/1/2027:</em> <b>CID-SIMS dùng được, với điều chỉnh.</b> Giấy phép CC BY-NC-ND 4.0 (<a href="https://doi.org/10.57760/sciencedb.ai.00003">trang tải</a>): dùng cho nghiên cứu phi thương mại, phải trích dẫn, không phát tán dữ liệu đã biến đổi, nên ảnh, bag và bản đồ làm từ nó không đưa lên GitHub. Dung lượng 99,74 GB, 33 file. Đã kiểm một chuỗi, chưa dựng bản đồ nào:
+<table><thead><tr><th>Kiểm trên apartment1_3 (376 giây, đường đi 154 m)</th><th>Kết quả</th></tr></thead><tbody>
+<tr><td>Ảnh màu và độ sâu</td><td>640 × 480, 30 Hz, 11.280 cặp, không đứt quãng; IMU 200 Hz</td></tr>
+<tr><td>Cặp ảnh stereo</td><td><b>Không có</b>, nên cuVSLAM stereo đang dùng không chạy được</td></tr>
+<tr><td>Ground truth</td><td>84 Hz, phủ mọi ảnh; 8 lần quay lại chỗ cũ</td></tr>
+<tr><td>Bề mặt giữa hai lần ghé cùng chỗ</td><td>Lệch trung vị 1,3 cm, lớn nhất 2,2 cm (19/20 cặp đo được). Cố ý dời pose 5 và 10 cm thì phép đo báo 4,9 và 8,7 cm</td></tr>
+<tr><td>Độ sâu</td><td>Trung vị 76 % điểm ảnh hợp lệ; phần lớn ở 0,5 đến 2,7 m</td></tr>
+<tr><td>Camera</td><td>Cách sàn 0,26 m</td></tr></tbody></table>
+Vì vậy CID-SIMS chỉ dùng cho sai số tiêm vào ground truth. Trước null test phải chốt dải độ cao để chấm, vì sàn nằm ngay trong vùng 1 m quanh đường đi. Mới kiểm một chuỗi, nên các khu khác chưa chắc tốt như vậy.</li>
+<li><em>Ghi thêm 1/1/2027, về EuRoC:</em> vẫn là tùy chọn. Nó có điều CID-SIMS thiếu (drone thật, camera stereo), nhưng không có camera độ sâu và chỉ có hai phòng, nên chỉ mô tả được. Quyết định sau khi có kết quả H5 của 8 world.</li>
 <li>Sau đó null test. Đạt mới làm tiếp: tiêm sai số vào pose ground truth trên ảnh độ sâu thật, đơn vị là khu, để xem kết quả H1 có giữ trên cảm biến thật không. Pose do VIO tự ước lượng là phần phụ, thăm dò.</li>
 <li>Đã xem và không chọn: EuRoC (chỉ hai phòng dùng được), ARKitScenes và ScanNet++ (phòng nhỏ, độ trôi có thể không tới 0,30 m), Oxford Spires (LiDAR, không có camera độ sâu). Hilti chưa kiểm tra.</li></ul>
 <h2>Không làm nữa</h2>
