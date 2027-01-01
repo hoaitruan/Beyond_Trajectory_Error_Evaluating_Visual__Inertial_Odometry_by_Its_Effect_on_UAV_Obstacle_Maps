@@ -16,7 +16,7 @@ Scoring by relative instead of absolute error is not new: see [Burgard et al. (2
 
 | Question | Result so far |
 |---|---|
-| Does RPE@effd beat aligned absolute trajectory error (ATE)? | Yes with artificial error: ΔAUC +0.242, 95 % interval [+0.212, +0.273], positive in 12 of 12 simulated flights (confirmatory) |
+| Does RPE@effd beat aligned absolute trajectory error (ATE)? | Yes with artificial error: ΔAUC +0.242, 95 % interval [+0.212, +0.273], positive in 12 of 12 simulated flights (confirmatory). These are 3 repeats of only 4 world–route combinations, see Limits |
 | Does it beat RPE over a fixed 5 s window? | No detectable advantage: ΔAUC +0.010, 95 % interval [−0.008, +0.028], inside the ±0.03 margin fixed in the plan |
 | Does the result hold for error made by VIO software? | Not known. Two pilots (S2 and S2b) gave too little usable data to decide. An exploratory trial that blacked out the camera on purpose met its three criteria on 3 of 3 flights: the map became dangerous, then recovered within about 4 to 11 seconds, while ATE stayed high |
 
@@ -37,4 +37,5 @@ Download [`dfrog_mindmap_20261225.html`](dfrog_mindmap_20261225.html) (6.5 MB) a
 - All flights are simulated (Gazebo, PX4). No real drone has flown.
 - One mapping program is used (nvblox).
 - The confirmed result uses artificial error added to the true path.
+- The 12 flights of the main experiment are not 12 independent cases. They cover 2 worlds × 2 routes, and the 3 repeats of a route are near copies (97 % of the variance in the gain lies between the 4 world–route combinations). The planned test, which counts flights, gave p = 0.0005. Counting the 4 combinations instead (a check added after the result was known), all 4 are positive, but p = 0.125, the lowest value possible with 4 cases. So the result holds for these routes, the interval above is likely too narrow for new worlds, and the next experiment uses 8 new worlds.
 - The project scores maps. It has not shown any effect on collisions or obstacle avoidance.
