@@ -1971,6 +1971,21 @@ print(auc(rpe, hazard), auc(ate, hazard), paired_delta_auc(rpe, ate, hazard))
 <tr><td>Pillar forest một chiều</td><td>0,951</td><td>0,953 (5 s)</td><td>−0,002</td></tr>
 <tr><td>Zigzag một chiều</td><td>0,948</td><td>0,969 (2 và 5 s)</td><td>−0,021</td></tr></tbody></table>
 <p><b>Cách đọc:</b> phần hơn của RPE@effd trên tuyến quay lại đến từ việc so được các thời điểm có dữ liệu cũ khác nhau. Tại cùng một thời điểm, nó không xếp hạng sai số tốt hơn một cửa sổ 10 giây. Vậy điều có thể khẳng định là "biết trí nhớ của bản đồ giúp biết <b>khi nào</b> nguy hiểm", không phải "đo sai số theo tuổi chính xác hơn". Bảng này tính từ <code>rows_gate_nodecay.csv</code>, sau khi đã biết mọi kết quả của Hướng C, và cửa sổ tốt nhất được chọn trên chính dữ liệu đó. Kế hoạch 8 world cần tách hai phần này trước khi chốt.</p>
+<h2>Kiểm thêm lần hai: tốc độ trôi × tuổi dữ liệu có đủ không? (POST-HOC, 1/1/2027)</h2>
+<p>Câu hỏi: nếu đã biết tuổi dữ liệu, có cần đo đúng sai số pose trong cả khoảng tuổi đó không, hay chỉ cần ước lượng tốc độ trôi từ một cửa sổ ngắn rồi nhân với tuổi? Thước đo đơn giản là e<sub>L</sub> × a / L, với e<sub>L</sub> là sai số tương đối của cửa sổ L giây gần nhất và a là tuổi (từ ground truth). L thử: 0,5; 1; 2; 5; 10; 20 giây, lấy L tốt nhất trên chính dữ liệu, tức là thiên vị có lợi cho cách đơn giản. Bản đồ không decay.</p>
+<table><thead><tr><th>Dữ liệu</th><th>RPE@effd</th><th>Tốc độ trôi × tuổi</th><th>Cửa sổ cố định tốt nhất</th><th>Chỉ tuổi</th></tr></thead><tbody>
+<tr><td>Sai số tiêm, pillar forest quay lại</td><td>0,852</td><td>0,795</td><td>0,760</td><td>0,690</td></tr>
+<tr><td>Sai số tiêm, zigzag quay lại</td><td>0,894</td><td>0,764</td><td>0,723</td><td>0,728</td></tr>
+<tr><td>Sai số tiêm, pillar forest một chiều</td><td>0,937</td><td>0,944</td><td>0,934</td><td>0,567</td></tr>
+<tr><td>Sai số tiêm, zigzag một chiều</td><td>0,901</td><td>0,972</td><td>0,970</td><td>0,695</td></tr>
+<tr><td>cuVSLAM, pillar forest r1; r2; r3</td><td>0,816; 0,806; 0,793</td><td>0,858; 0,852; 0,795</td><td>0,557; 0,589; 0,684</td><td>0,824; 0,823; 0,715</td></tr>
+<tr><td>cuVSLAM, zigzag r1; r2; r3</td><td>0,836; 0,856; 0,847</td><td>0,850; 0,870; 0,813</td><td>0,764; 0,796; 0,647</td><td>0,835; 0,888; 0,810</td></tr></tbody></table>
+<p>Bốn dòng sai số tiêm là trung bình đều trên L, RS, SR, SH, nên khác nhẹ với bảng gộp ở phần trước. Chạy một lần; số cũ tái lập được trước khi đọc kết quả. Khi xáo trộn tuổi giữa các dòng, cách đơn giản mất hết lợi thế, nên lợi thế đó đến từ tuổi thật.</p>
+<ul><li><b>Với cuVSLAM,</b> cách đơn giản ngang hoặc hơn RPE@effd ở 5/6 chuyến. Biết tuổi có ích; đo đúng sai số ở tuổi đó chưa thấy có ích thêm.</li>
+<li><b>Với sai số tiêm trên tuyến quay lại,</b> RPE@effd hơn 0,056 và 0,130. Phần hơn đến từ lỗi trôi đều, trôi rồi dừng và lỗi bậc; với lỗi đứng yên rồi trôi thì không hơn.</li>
+<li><b>Dự đoán ghi trước khi chạy chỉ đúng một phần:</b> đã đoán hai cách gần nhau khi trôi đều, nhưng thực tế RPE@effd hơn 0,04 và 0,105 trên tuyến quay lại.</li>
+<li><b>OpenVINS</b> có quá ít lượt nguy hiểm để nói gì (pillar forest 29, 25, 13; zigzag 0).</li></ul>
+<p>Nguồn: <code>rate_age_posthoc_20270101/result/tables.txt</code> (sha256 b3b9b617…), script ae50e320…. Chỉ có hai world, chưa có khoảng tin cậy. Việc sửa kế hoạch 8 world theo kết quả này đang chờ quyết định.</p>
 <h2>Giới hạn</h2>
 <ul><li>Chưa thử các cú dịch từ 0,05 đến 0,60 m, hướng khác, hay lệch góc, nên chưa biết cách chấm bắt đầu báo từ mức nào.</li>
 <li>Cách chấm chỉ nhìn phạm vi 1 m quanh đường bay. Cột cách 1,85 m bị xóa thì nó im; đó là thiết kế, không phải lỗi, nhưng phải nói rõ khi dùng.</li>
