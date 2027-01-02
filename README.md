@@ -33,6 +33,17 @@ RPE@effd is the error in the drone's motion over the time the map effectively re
 
 This is a description of old data, made after the results were known. It covers 4 world–route combinations, and the percentages depend on the mix of error profiles used.
 
+### Could an error measure be used as an alarm?
+
+AUC only says how well a measure ranks maps. An alarm needs one fixed level. The table gives the share of dangerous checks caught when 5 % of safe checks are allowed to raise an alarm, averaged over routes.
+
+| Map setting | Absolute error | RPE over 5 s | RPE@effd |
+|---|---|---|---|
+| Standard forgetting, 4 routes | 13 % | 70 % | 74 % |
+| No forgetting, 2 out-and-back routes | 6 % | 40 % | 19 % |
+
+In the second row RPE@effd has the better AUC (0.87 against 0.77), but not at this strict level. One level also does not carry over between routes: with no forgetting, a level for RPE@effd set on three routes caught between 0 % and 69 % on the fourth. This is a description of old data, made on 2 January 2027 after the results were known.
+
 ## Hypotheses being tested now
 
 Fixed on 1 January 2027, before the first new flight. The unit is the world (8 worlds). Within a world, the recorded flight, the depth images and the map settings stay the same, and only the error changes. The outcome is AUC. p comes from an exact sign-flip test over the 8 worlds.
@@ -53,9 +64,11 @@ Fixed on 1 January 2027, before the first new flight. The unit is the world (8 w
 
 Scoring by relative instead of absolute error is not new: see [Burgard et al. (2009)](https://doi.org/10.1109/IROS.2009.5354691) and [Kümmerle et al. (2009)](https://doi.org/10.1007/s10514-009-9155-6).
 
+**Two things that are easy to mix up:** the dangerous-map score is the answer key and looks only at the map. The error measures (ATE, RPE, RPE@effd) are the candidates being graded. False-alarm figures such as 0 of 128 are about the score, not about RPE@effd.
+
 **What counts as dangerous:** a map check is dangerous when more than 1 % of the counted cells show over 0.30 m more free distance than the reference. Counted cells are close to an obstacle, near the path ahead, and seen by the map being scored; unseen cells are left out. The reference is the largest free distance over 16 maps built from the true path.
 
-## Status on 1 January 2027
+## Status on 2 January 2027
 
 | Question | Result so far |
 |---|---|
@@ -77,6 +90,7 @@ AUC scores one measure from 0 to 1 for separating dangerous maps from safe ones 
 | Main experiment (finished) | 12 flights (2 worlds × 2 routes × 3 repeats), 6,944 map checks per map setting, 988 dangerous with standard forgetting and 1,602 without |
 | Artificial error in that experiment | 8 profiles: position or heading × steady drift, drift then stop, late drift, one jump |
 | New experiment (running) | 8 worlds, 16 flights, 1,208 maps |
+| Its worlds | Two each of pillar forest (route 64.5 and 50.9 m), corridor with corners (31.0 and 35.0 m), rooms with doors (33.0 and 29.1 m), aisles between shelves (35.9 and 34.5 m). One out-and-back and one one-way flight of equal length in each |
 
 ## What could mislead the results
 
@@ -86,7 +100,9 @@ AUC scores one measure from 0 to 1 for separating dangerous maps from safe ones 
 | The limits 0.30 m and 1 % | The main result holds at 16 combinations of limits | |
 | The planner avoids places where the map is bad | Cannot happen: flights follow fixed routes and are replayed with different errors | |
 | The true path leaks into the scored map | The scored map uses only the path with error. The true path builds the reference and measures the error | The measure needs the true path, so it is an evaluation tool, not an in-flight warning |
-| Depth noise, camera calibration | Not varied | A controlled test |
+| Depth noise, camera calibration | The simulated depth images have no noise. Calibration was not varied | A controlled test |
+| Unknown cells are left out of the score | In one pilot map, 0.4 % of the cells near obstacles on average, 1.3 % at most | A count over all maps |
+| The reference comes from the same mapping program | On purpose: the score then shows only the damage caused by positioning error | A comparison with the known geometry of the worlds |
 | Camera timestamps | An early test in October used the old scoring | A repeat with the current scoring |
 
 ## How to read it
@@ -112,6 +128,7 @@ It takes about a minute. It recomputes the primary and the four secondary compar
 | `PREREG_DIRC_20261127.md`, `PREREG_FREEZE.txt`, `DEVIATIONS.md` | The plan written before the analysis, its checksums, and the list of deviations (none) |
 | `DIRC_analyze_20261127.py` | The frozen analysis program, unchanged. Its full run also needs the flight recordings, which are not here |
 | `recompute.py` | Written on 1 January 2027. Runs the frozen program's statistics on the tables |
+| `operating_points.py` | Written on 2 January 2027, not part of the plan. AUC per route, flight and error profile, and the alarm figures above |
 | `rows_gate_D205.csv`, `rows_gate_nodecay.csv` | One row per map check, with standard forgetting and without |
 | `rows_real_corrected_D205.csv` | The same for cuVSLAM's own error, descriptive only (23 dangerous checks) |
 | `analyze.json`, `REPORT_CONFIRMATORY.md` | The stored results and the original report |
